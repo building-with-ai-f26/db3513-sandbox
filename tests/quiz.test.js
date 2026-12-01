@@ -23,7 +23,7 @@ function fakeTmdb(movies, { discover = {}, recommendations = {} } = {}) {
     calls,
     async discoverMovies(params) {
       calls.discover.push(params);
-      const key = params.genreIds.join('|');
+      const key = params.personIds ? `person:${params.personIds.join('|')}` : params.genreIds.join('|');
       return params.page === 1 ? (discover[key] ?? []).map((id) => summary(byId(id))) : [];
     },
     async findMovie(name) {
@@ -206,6 +206,24 @@ test('checks at most the capped number of films', async () => {
 
   assert.equal(tmdb.calls.details.length, MAX_CANDIDATES_CHECKED);
   assert.equal(stats.checked, MAX_CANDIDATES_CHECKED);
+});
+
+test('films with an asked-for person are checked even when genre films fill the cap', async () => {
+  const genreFilms = Array.from({ length: MAX_CANDIDATES_CHECKED + 20 }, (_, index) => movie(index + 1));
+  const personFilms = [movie(901), movie(902), movie(903)];
+  const tmdb = fakeTmdb([...genreFilms, ...personFilms], {
+    discover: { [COMEDY]: genreFilms.map(({ id }) => id), 'person:7': [901, 902, 903] },
+  });
+
+  await buildQuizCandidates({
+    people: readAnswers(answers()).people,
+    region: 'US',
+    tmdb,
+    filmPeople: [{ id: 7, name: 'A Director' }],
+  });
+
+  assert.equal(tmdb.calls.details.length, MAX_CANDIDATES_CHECKED);
+  for (const id of [901, 902, 903]) assert.ok(tmdb.calls.details.includes(id));
 });
 
 test('two people share the checks evenly, after films they both match', async () => {

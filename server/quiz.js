@@ -208,12 +208,14 @@ async function buildQuizCandidates({ people, region, tmdb, subgenres = [], filmP
 
   // Tonight's refinements pull in films tagged with the subgenres or featuring the chosen people,
   // shared by every viewer.
+  const refinedIds = new Set();
   async function addRefinedFilms(filters) {
     const pages = Array.from({ length: DISCOVER_PAGES_PER_PERSON }, (_, index) => index + 1);
     const discovered = await mapWithLimit(pages, MAX_TMDB_REQUESTS_AT_ONCE, (page) =>
       tmdb.discoverMovies({ ...filters, avoidGenreIds, page }),
     );
     for (const film of discovered.flat()) {
+      refinedIds.add(film.id);
       for (const person of people) addToPool(film, { type: 'interest', person: person.name });
     }
   }
@@ -221,11 +223,13 @@ async function buildQuizCandidates({ people, region, tmdb, subgenres = [], filmP
   if (keywordIds.length > 0) await addRefinedFilms({ keywordIds });
   if (filmPeople.length > 0) await addRefinedFilms({ personIds: filmPeople.map((person) => person.id) });
 
-  // Films someone named as a favorite have already been seen.
-  const toCheck = chooseFilmsToCheck(
-    [...pool.values()].filter((film) => !favoriteIds.has(film.id)),
-    people,
-  );
+  // Films someone named as a favorite have already been seen. Refined films go first, because
+  // only they can pass tonight's filters and the genre films would otherwise use up the cap.
+  const unseen = [...pool.values()].filter((film) => !favoriteIds.has(film.id));
+  const toCheck = [
+    ...unseen.filter((film) => refinedIds.has(film.id)),
+    ...chooseFilmsToCheck(unseen.filter((film) => !refinedIds.has(film.id)), people),
+  ].slice(0, MAX_CANDIDATES_CHECKED);
   const allDetails = await mapWithLimit(toCheck, MAX_TMDB_REQUESTS_AT_ONCE, (film) =>
     tmdb.getDetails(film.id),
   );
