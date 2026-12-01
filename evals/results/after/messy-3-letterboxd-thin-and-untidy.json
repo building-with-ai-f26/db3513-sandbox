@@ -1,0 +1,42 @@
+{
+  "id": "messy-3-letterboxd-thin-and-untidy",
+  "category": "messy",
+  "profile": {
+    "topRated": [
+      {
+        "name": "Amélie",
+        "year": "2001",
+        "date": "2025-12-03",
+        "uri": "https://boxd.it/bbb1",
+        "rating": 5
+      },
+      {
+        "name": "Crouching Tiger, Hidden Dragon",
+        "year": "2000",
+        "date": "2025-12-02",
+        "uri": "https://boxd.it/bbb2",
+        "rating": 4
+      },
+      {
+        "name": "Cats",
+        "year": "2019",
+        "date": "2025-12-04",
+        "uri": "https://boxd.it/bbb3",
+        "rating": 0.5
+      }
+    ],
+    "watchlist": []
+  },
+  "candidateCount": 0,
+  "relaxed": false,
+  "stats": {
+    "checked": 60,
+    "notAvailable": 60,
+    "unmatched": 0,
+    "watchedOnLetterboxd": 0,
+    "watchedOnNetflix": 0
+  },
+  "picks": [],
+  "backups": [],
+  "calls": []
+}

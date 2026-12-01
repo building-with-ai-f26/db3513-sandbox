@@ -1,0 +1,234 @@
+{
+  "id": "messy-2-vague-minimum",
+  "category": "messy",
+  "candidateCount": 36,
+  "relaxed": false,
+  "stats": {
+    "checked": 40,
+    "notAvailable": 4,
+    "unmatched": 0
+  },
+  "picks": [
+    {
+      "id": 496243,
+      "title": "Parasite",
+      "year": "2019",
+      "genres": [
+        "Comedy",
+        "Thriller",
+        "Drama"
+      ],
+      "why": "You asked for a surprise, and this drama keeps switching into comedy and thriller as a struggling family entangles itself with the wealthy Parks.",
+      "sources": [
+        {
+          "type": "interest",
+          "person": "me"
+        }
+      ]
+    },
+    {
+      "id": 12493,
+      "title": "High and Low",
+      "year": "1963",
+      "genres": [
+        "Drama",
+        "Crime",
+        "Thriller",
+        "Mystery"
+      ],
+      "why": "Any era works for you, so try this 1963 crime drama where an executive must decide whether to pay ransom for his chauffeur's son.",
+      "sources": [
+        {
+          "type": "interest",
+          "person": "me"
+        }
+      ]
+    },
+    {
+      "id": 244786,
+      "title": "Whiplash",
+      "year": "2014",
+      "genres": [
+        "Drama",
+        "Music",
+        "Thriller"
+      ],
+      "why": "A taut 107-minute drama about a young drummer and a ruthless instructor, with enough thriller tension to keep you surprised.",
+      "sources": [
+        {
+          "type": "interest",
+          "person": "me"
+        }
+      ]
+    },
+    {
+      "id": 11216,
+      "title": "Cinema Paradiso",
+      "year": "1988",
+      "genres": [
+        "Drama",
+        "Romance"
+      ],
+      "why": "Since you're into drama, this 1988 story of a boy's friendship with a village projectionist is a heartfelt, unexpected change of pace.",
+      "sources": [
+        {
+          "type": "interest",
+          "person": "me"
+        }
+      ]
+    },
+    {
+      "id": 598,
+      "title": "City of God",
+      "year": "2002",
+      "genres": [
+        "Drama",
+        "Crime"
+      ],
+      "why": "A gripping crime drama set in 1970s Rio favelas, following two young men who take very different paths.",
+      "sources": [
+        {
+          "type": "interest",
+          "person": "me"
+        }
+      ]
+    },
+    {
+      "id": 389,
+      "title": "12 Angry Men",
+      "year": "1957",
+      "genres": [
+        "Drama"
+      ],
+      "why": "This 1957 drama surprises by unfolding almost entirely in a jury room as each juror's prejudices surface over a murder case.",
+      "sources": [
+        {
+          "type": "interest",
+          "person": "me"
+        }
+      ]
+    },
+    {
+      "id": 372058,
+      "title": "Your Name.",
+      "year": "2016",
+      "genres": [
+        "Animation",
+        "Romance",
+        "Drama"
+      ],
+      "why": "An animated romantic drama where two strangers randomly swap bodies, a fresh twist for your love of drama.",
+      "sources": [
+        {
+          "type": "interest",
+          "person": "me"
+        }
+      ]
+    },
+    {
+      "id": 1058694,
+      "title": "Radical",
+      "year": "2023",
+      "genres": [
+        "Drama"
+      ],
+      "why": "A lesser-known 2023 drama about a teacher using unorthodox methods with students in a neglected Mexican border town.",
+      "sources": [
+        {
+          "type": "interest",
+          "person": "me"
+        }
+      ]
+    }
+  ],
+  "backups": [
+    {
+      "id": 567,
+      "title": "Rear Window",
+      "year": "1954",
+      "genres": [
+        "Thriller",
+        "Mystery",
+        "Drama"
+      ],
+      "why": "If you want something else, this 1954 drama-thriller has a wheelchair-bound photographer convinced a neighbor committed murder.",
+      "sources": [
+        {
+          "type": "interest",
+          "person": "me"
+        }
+      ]
+    },
+    {
+      "id": 637,
+      "title": "Life Is Beautiful",
+      "year": "1997",
+      "genres": [
+        "Comedy",
+        "Drama"
+      ],
+      "why": "A comedy-drama about a father convincing his son that life in a World War II concentration camp is just a game.",
+      "sources": [
+        {
+          "type": "interest",
+          "person": "me"
+        }
+      ]
+    },
+    {
+      "id": 12477,
+      "title": "Grave of the Fireflies",
+      "year": "1988",
+      "genres": [
+        "Animation",
+        "Drama",
+        "War"
+      ],
+      "why": "A devastating 89-minute animated war drama about two orphaned siblings struggling to survive in the final months of World War II.",
+      "sources": [
+        {
+          "type": "interest",
+          "person": "me"
+        }
+      ]
+    }
+  ],
+  "calls": [
+    {
+      "ms": 13250,
+      "model": "claude-opus-5-5",
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 7951,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "iterations": [
+          {
+            "input_tokens": 7951,
+            "output_tokens": 1335,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message",
+            "model": null
+          }
+        ],
+        "output_tokens": 1335,
+        "output_tokens_details": {
+          "thinking_tokens": 458
+        },
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "answer": "{\"plan\":\"496243 Parasite: genre-twisting drama for a surprise; 12493 High and Low: 1960s crime-drama dilemma; 244786 Whiplash: tight, intense music drama; 11216 Cinema Paradiso: warm 1980s drama about loving movies; 598 City of God: gritty Rio crime drama; 389 12 Angry Men: 1950s single-room drama; 372058 Your Name.: animated romantic drama with a body-swap twist; 1058694 Radical: recent, lesser-known teacher drama; backups 567 Rear Window: 1950s suspense drama; 637 Life Is Beautiful: wartime comedy-drama; 12477 Grave of the Fireflies: animated war drama.\",\"pick1\":{\"id\":496243,\"why\":\"You asked for a surprise, and this drama keeps switching into comedy and thriller as a struggling family entangles itself with the wealthy Parks.\"},\"pick2\":{\"id\":12493,\"why\":\"Any era works for you, so try this 1963 crime drama where an executive must decide whether to pay ransom for his chauffeur's son.\"},\"pick3\":{\"id\":244786,\"why\":\"A taut 107-minute drama about a young drummer and a ruthless instructor, with enough thriller tension to keep you surprised.\"},\"pick4\":{\"id\":11216,\"why\":\"Since you're into drama, this 1988 story of a boy's friendship with a village projectionist is a heartfelt, unexpected change of pace.\"},\"pick5\":{\"id\":598,\"why\":\"A gripping crime drama set in 1970s Rio favelas, following two young men who take very different paths.\"},\"pick6\":{\"id\":389,\"why\":\"This 1957 drama surprises by unfolding almost entirely in a jury room as each juror's prejudices surface over a murder case.\"},\"pick7\":{\"id\":372058,\"why\":\"An animated romantic drama where two strangers randomly swap bodies, a fresh twist for your love of drama.\"},\"pick8\":{\"id\":1058694,\"why\":\"A lesser-known 2023 drama about a teacher using unorthodox methods with students in a neglected Mexican border town.\"},\"pick9\":{\"id\":567,\"why\":\"If you want something else, this 1954 drama-thriller has a wheelchair-bound photographer convinced a neighbor committed murder.\"},\"pick10\":{\"id\":637,\"why\":\"A comedy-drama about a father convincing his son that life in a World War II concentration camp is just a game.\"},\"pick11\":{\"id\":12477,\"why\":\"A devastating 89-minute animated war drama about two orphaned siblings struggling to survive in the final months of World War II.\"}}"
+    }
+  ]
+}

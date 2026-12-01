@@ -1,0 +1,184 @@
+{
+  "id": "normal-3-solo-quiz-with-director",
+  "category": "normal",
+  "candidateCount": 8,
+  "relaxed": false,
+  "stats": {
+    "checked": 60,
+    "notAvailable": 2,
+    "unmatched": 0
+  },
+  "picks": [
+    {
+      "id": 335984,
+      "title": "Blade Runner 2049",
+      "year": "2017",
+      "genres": [
+        "Science Fiction",
+        "Drama"
+      ],
+      "why": "Denis Villeneuve directs this science fiction drama about Officer K unearthing a buried secret, right in the genre you're into after Arrival.",
+      "sources": [
+        {
+          "type": "interest",
+          "person": "Jordan"
+        }
+      ]
+    },
+    {
+      "id": 438631,
+      "title": "Dune",
+      "year": "2021",
+      "genres": [
+        "Science Fiction",
+        "Adventure"
+      ],
+      "why": "Science fiction is your current pull, and Denis Villeneuve's Dune sends Paul Atreides to the universe's most dangerous planet to protect his people.",
+      "sources": [
+        {
+          "type": "interest",
+          "person": "Jordan"
+        }
+      ]
+    },
+    {
+      "id": 693134,
+      "title": "Dune: Part Two",
+      "year": "2024",
+      "genres": [
+        "Science Fiction",
+        "Adventure"
+      ],
+      "why": "Once Dune hooks you, Denis Villeneuve's science fiction sequel continues Paul's journey with Chani and the Fremen toward a future he foresees.",
+      "sources": [
+        {
+          "type": "interest",
+          "person": "Jordan"
+        }
+      ]
+    },
+    {
+      "id": 181886,
+      "title": "Enemy",
+      "year": "2014",
+      "genres": [
+        "Thriller",
+        "Mystery"
+      ],
+      "why": "For a real surprise, Denis Villeneuve's 91-minute mystery about a professor tracking his look-alike steps outside science fiction but keeps you guessing.",
+      "sources": [
+        {
+          "type": "interest",
+          "person": "Jordan"
+        }
+      ]
+    },
+    {
+      "id": 146233,
+      "title": "Prisoners",
+      "year": "2013",
+      "genres": [
+        "Drama",
+        "Thriller",
+        "Crime"
+      ],
+      "why": "It isn't science fiction, but Denis Villeneuve's crime thriller about a father hunting his abducted daughter gives you a gripping change of pace.",
+      "sources": [
+        {
+          "type": "interest",
+          "person": "Jordan"
+        }
+      ]
+    },
+    {
+      "id": 273481,
+      "title": "Sicario",
+      "year": "2015",
+      "genres": [
+        "Action",
+        "Crime",
+        "Thriller"
+      ],
+      "why": "Outside your science fiction streak, Denis Villeneuve's action-crime thriller follows an idealistic FBI agent into the drug war on the U.S.-Mexico border.",
+      "sources": [
+        {
+          "type": "interest",
+          "person": "Jordan"
+        }
+      ]
+    },
+    {
+      "id": 46738,
+      "title": "Incendies",
+      "year": "2010",
+      "genres": [
+        "Drama",
+        "War",
+        "Mystery"
+      ],
+      "why": "Not science fiction, yet Denis Villeneuve's war mystery about twins tracing their mother's tangled roots is a surprising detour after loving Arrival.",
+      "sources": [
+        {
+          "type": "interest",
+          "person": "Jordan"
+        }
+      ]
+    },
+    {
+      "id": 22302,
+      "title": "Polytechnique",
+      "year": "2009",
+      "genres": [
+        "Crime",
+        "Drama",
+        "Thriller"
+      ],
+      "why": "Denis Villeneuve's 77-minute crime drama about the 1989 Montreal massacre isn't science fiction; choose it only if you want something heavy and real.",
+      "sources": [
+        {
+          "type": "interest",
+          "person": "Jordan"
+        }
+      ]
+    }
+  ],
+  "backups": [],
+  "calls": [
+    {
+      "ms": 18548,
+      "model": "claude-opus-5-5",
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 3248,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "iterations": [
+          {
+            "input_tokens": 3248,
+            "output_tokens": 1861,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message",
+            "model": null
+          }
+        ],
+        "output_tokens": 1861,
+        "output_tokens_details": {
+          "thinking_tokens": 1140
+        },
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "answer": "{\"plan\":\"335984 (Villeneuve sci-fi drama, Jordan's core genre), 438631 (Villeneuve sci-fi adventure), 693134 (sci-fi sequel to Dune), 181886 (short Villeneuve mystery for a surprise), 146233 (Villeneuve crime thriller), 273481 (Villeneuve action thriller), 46738 (Villeneuve war mystery), 22302 (heavy Villeneuve crime drama)\",\"pick1\":{\"id\":335984,\"why\":\"Denis Villeneuve directs this science fiction drama about Officer K unearthing a buried secret, right in the genre you're into after Arrival.\"},\"pick2\":{\"id\":438631,\"why\":\"Science fiction is your current pull, and Denis Villeneuve's Dune sends Paul Atreides to the universe's most dangerous planet to protect his people.\"},\"pick3\":{\"id\":693134,\"why\":\"Once Dune hooks you, Denis Villeneuve's science fiction sequel continues Paul's journey with Chani and the Fremen toward a future he foresees.\"},\"pick4\":{\"id\":181886,\"why\":\"For a real surprise, Denis Villeneuve's 91-minute mystery about a professor tracking his look-alike steps outside science fiction but keeps you guessing.\"},\"pick5\":{\"id\":146233,\"why\":\"It isn't science fiction, but Denis Villeneuve's crime thriller about a father hunting his abducted daughter gives you a gripping change of pace.\"},\"pick6\":{\"id\":273481,\"why\":\"Outside your science fiction streak, Denis Villeneuve's action-crime thriller follows an idealistic FBI agent into the drug war on the U.S.-Mexico border.\"},\"pick7\":{\"id\":46738,\"why\":\"Not science fiction, yet Denis Villeneuve's war mystery about twins tracing their mother's tangled roots is a surprising detour after loving Arrival.\"},\"pick8\":{\"id\":22302,\"why\":\"Denis Villeneuve's 77-minute crime drama about the 1989 Montreal massacre isn't science fiction; choose it only if you want something heavy and real.\"}}"
+    }
+  ]
+}
