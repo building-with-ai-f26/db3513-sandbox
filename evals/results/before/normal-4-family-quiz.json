@@ -1,0 +1,288 @@
+{
+  "id": "normal-4-family-quiz",
+  "category": "normal",
+  "candidateCount": 56,
+  "relaxed": false,
+  "stats": {
+    "checked": 60,
+    "notAvailable": 4,
+    "unmatched": 0
+  },
+  "picks": [
+    {
+      "id": 516729,
+      "title": "Paddington in Peru",
+      "year": "2024",
+      "genres": [
+        "Adventure",
+        "Comedy",
+        "Family"
+      ],
+      "why": "Since you loved Paddington 2, this 2024 sequel brings the Browns to Peru for a family adventure comedy you can all enjoy.",
+      "sources": [
+        {
+          "type": "recommended",
+          "person": "Kids",
+          "because": "Paddington 2"
+        }
+      ]
+    },
+    {
+      "id": 1084244,
+      "title": "Toy Story 5",
+      "year": "2026",
+      "genres": [
+        "Animation",
+        "Family",
+        "Comedy",
+        "Adventure"
+      ],
+      "why": "A brand-new 2026 animated family comedy adventure, as Woody, Buzz and Jessie battle a tablet threatening playtime. Light and easy for everyone.",
+      "sources": [
+        {
+          "type": "interest",
+          "person": "Kids"
+        },
+        {
+          "type": "interest",
+          "person": "Parents"
+        }
+      ]
+    },
+    {
+      "id": 1226863,
+      "title": "The Super Mario Galaxy Movie",
+      "year": "2026",
+      "genres": [
+        "Family",
+        "Comedy",
+        "Adventure",
+        "Fantasy",
+        "Animation"
+      ],
+      "why": "This 2026 release hits animation, family, comedy and adventure at once, with Mario and Luigi traveling across the stars to stop Bowser Jr.",
+      "sources": [
+        {
+          "type": "interest",
+          "person": "Kids"
+        },
+        {
+          "type": "interest",
+          "person": "Parents"
+        }
+      ]
+    },
+    {
+      "id": 315162,
+      "title": "Puss in Boots: The Last Wish",
+      "year": "2022",
+      "genres": [
+        "Animation",
+        "Adventure",
+        "Fantasy",
+        "Comedy",
+        "Family"
+      ],
+      "why": "A 2022 animated comedy adventure where Puss sets out on an epic quest for the Last Wish. Fun for kids and parents alike.",
+      "sources": [
+        {
+          "type": "interest",
+          "person": "Kids"
+        },
+        {
+          "type": "interest",
+          "person": "Parents"
+        }
+      ]
+    },
+    {
+      "id": 1327819,
+      "title": "Hoppers",
+      "year": "2026",
+      "genres": [
+        "Animation",
+        "Adventure",
+        "Comedy",
+        "Family",
+        "Science Fiction"
+      ],
+      "why": "Brand-new for 2026, this animated family comedy adventure has Mabel hopping into a robotic animal to explore the animal world.",
+      "sources": [
+        {
+          "type": "interest",
+          "person": "Kids"
+        },
+        {
+          "type": "interest",
+          "person": "Parents"
+        }
+      ]
+    },
+    {
+      "id": 774370,
+      "title": "Dog Man",
+      "year": "2025",
+      "genres": [
+        "Family",
+        "Comedy",
+        "Adventure",
+        "Animation",
+        "Action"
+      ],
+      "why": "A 2025 animated family comedy about a dog-cop hero chasing Petey the Cat, recommended for the kids off the back of Paddington 2.",
+      "sources": [
+        {
+          "type": "recommended",
+          "person": "Kids",
+          "because": "Paddington 2"
+        }
+      ]
+    },
+    {
+      "id": 1204680,
+      "title": "Coyote vs. Acme",
+      "year": "2026",
+      "genres": [
+        "Comedy",
+        "Adventure",
+        "Family",
+        "Animation"
+      ],
+      "why": "Wile E. Coyote sues Acme in this 2026 animated family comedy adventure, slapstick fun that should land for parents and kids alike.",
+      "sources": [
+        {
+          "type": "interest",
+          "person": "Kids"
+        },
+        {
+          "type": "interest",
+          "person": "Parents"
+        }
+      ]
+    },
+    {
+      "id": 1184918,
+      "title": "The Wild Robot",
+      "year": "2024",
+      "genres": [
+        "Family",
+        "Animation",
+        "Science Fiction",
+        "Adventure"
+      ],
+      "why": "A 2024 animated family adventure about a stranded robot who bonds with island animals and raises an orphaned baby goose.",
+      "sources": [
+        {
+          "type": "interest",
+          "person": "Kids"
+        },
+        {
+          "type": "interest",
+          "person": "Parents"
+        }
+      ]
+    }
+  ],
+  "backups": [
+    {
+      "id": 1297842,
+      "title": "GOAT",
+      "year": "2026",
+      "genres": [
+        "Animation",
+        "Comedy",
+        "Family"
+      ],
+      "why": "A small goat chases big roarball dreams in this 2026 animated family comedy, an easy, upbeat underdog story.",
+      "sources": [
+        {
+          "type": "interest",
+          "person": "Kids"
+        },
+        {
+          "type": "interest",
+          "person": "Parents"
+        }
+      ]
+    },
+    {
+      "id": 1007757,
+      "title": "Swapped",
+      "year": "2026",
+      "genres": [
+        "Adventure",
+        "Animation",
+        "Family",
+        "Fantasy"
+      ],
+      "why": "Two sworn enemies magically trade places in this 2026 animated family adventure, offering fresh fantasy fun for both of you.",
+      "sources": [
+        {
+          "type": "interest",
+          "person": "Kids"
+        },
+        {
+          "type": "interest",
+          "person": "Parents"
+        }
+      ]
+    },
+    {
+      "id": 585245,
+      "title": "Clifford the Big Red Dog",
+      "year": "2021",
+      "genres": [
+        "Family",
+        "Adventure",
+        "Comedy",
+        "Fantasy"
+      ],
+      "why": "Recommended because the kids loved Paddington 2, this 2021 family adventure comedy follows a gigantic red dog on the run across New York.",
+      "sources": [
+        {
+          "type": "recommended",
+          "person": "Kids",
+          "because": "Paddington 2"
+        }
+      ]
+    }
+  ],
+  "calls": [
+    {
+      "ms": 15734,
+      "model": "claude-opus-5-5",
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 12310,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "iterations": [
+          {
+            "input_tokens": 12310,
+            "output_tokens": 1614,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message",
+            "model": null
+          }
+        ],
+        "output_tokens": 1614,
+        "output_tokens_details": {
+          "thinking_tokens": 616
+        },
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "answer": "{\"plan\":\"516729 Paddington in Peru: both, sequel to the kids' Paddington 2 favorite; 1084244 Toy Story 5: both, animated family comedy adventure; 1226863 Super Mario Galaxy Movie: both, all five genres they like; 315162 Puss in Boots: The Last Wish: both, animated comedy adventure; 1327819 Hoppers: both, animated animal comedy adventure; 774370 Dog Man: kids especially, light animated family comedy; 1204680 Coyote vs. Acme: parents especially, slapstick comedy adventure; 1184918 The Wild Robot: both, animated family adventure; backups 1297842 GOAT: kids, animated sports comedy; 1007757 Swapped: both, animated family adventure; 585245 Clifford the Big Red Dog: kids, recommended from Paddington 2.\",\"pick1\":{\"id\":516729,\"why\":\"Since you loved Paddington 2, this 2024 sequel brings the Browns to Peru for a family adventure comedy you can all enjoy.\"},\"pick2\":{\"id\":1084244,\"why\":\"A brand-new 2026 animated family comedy adventure, as Woody, Buzz and Jessie battle a tablet threatening playtime. Light and easy for everyone.\"},\"pick3\":{\"id\":1226863,\"why\":\"This 2026 release hits animation, family, comedy and adventure at once, with Mario and Luigi traveling across the stars to stop Bowser Jr.\"},\"pick4\":{\"id\":315162,\"why\":\"A 2022 animated comedy adventure where Puss sets out on an epic quest for the Last Wish. Fun for kids and parents alike.\"},\"pick5\":{\"id\":1327819,\"why\":\"Brand-new for 2026, this animated family comedy adventure has Mabel hopping into a robotic animal to explore the animal world.\"},\"pick6\":{\"id\":774370,\"why\":\"A 2025 animated family comedy about a dog-cop hero chasing Petey the Cat, recommended for the kids off the back of Paddington 2.\"},\"pick7\":{\"id\":1204680,\"why\":\"Wile E. Coyote sues Acme in this 2026 animated family comedy adventure, slapstick fun that should land for parents and kids alike.\"},\"pick8\":{\"id\":1184918,\"why\":\"A 2024 animated family adventure about a stranded robot who bonds with island animals and raises an orphaned baby goose.\"},\"pick9\":{\"id\":1297842,\"why\":\"A small goat chases big roarball dreams in this 2026 animated family comedy, an easy, upbeat underdog story.\"},\"pick10\":{\"id\":1007757,\"why\":\"Two sworn enemies magically trade places in this 2026 animated family adventure, offering fresh fantasy fun for both of you.\"},\"pick11\":{\"id\":585245,\"why\":\"Recommended because the kids loved Paddington 2, this 2021 family adventure comedy follows a gigantic red dog on the run across New York.\"}}"
+    }
+  ]
+}

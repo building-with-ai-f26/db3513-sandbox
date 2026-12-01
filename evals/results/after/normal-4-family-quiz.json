@@ -1,0 +1,291 @@
+{
+  "id": "normal-4-family-quiz",
+  "category": "normal",
+  "candidateCount": 56,
+  "relaxed": false,
+  "stats": {
+    "checked": 60,
+    "notAvailable": 4,
+    "unmatched": 0
+  },
+  "picks": [
+    {
+      "id": 516729,
+      "title": "Paddington in Peru",
+      "year": "2024",
+      "genres": [
+        "Adventure",
+        "Comedy",
+        "Family"
+      ],
+      "why": "Kids, you loved Paddington 2, and this sequel takes the Browns to Peru with the comedy and adventure parents enjoy too.",
+      "sources": [
+        {
+          "type": "recommended",
+          "person": "Kids",
+          "because": "Paddington 2"
+        }
+      ]
+    },
+    {
+      "id": 315162,
+      "title": "Puss in Boots: The Last Wish",
+      "year": "2022",
+      "genres": [
+        "Animation",
+        "Adventure",
+        "Fantasy",
+        "Comedy",
+        "Family"
+      ],
+      "why": "It covers everything you both like: animated family fun for the kids, plus adventure and comedy for the parents.",
+      "sources": [
+        {
+          "type": "interest",
+          "person": "Kids"
+        },
+        {
+          "type": "interest",
+          "person": "Parents"
+        }
+      ]
+    },
+    {
+      "id": 1084244,
+      "title": "Toy Story 5",
+      "year": "2026",
+      "genres": [
+        "Animation",
+        "Family",
+        "Comedy",
+        "Adventure"
+      ],
+      "why": "Woody, Buzz and Jessie return in an animated family film for the kids, with comedy and adventure for the parents.",
+      "sources": [
+        {
+          "type": "interest",
+          "person": "Kids"
+        },
+        {
+          "type": "interest",
+          "person": "Parents"
+        }
+      ]
+    },
+    {
+      "id": 1226863,
+      "title": "The Super Mario Galaxy Movie",
+      "year": "2026",
+      "genres": [
+        "Family",
+        "Comedy",
+        "Adventure",
+        "Fantasy",
+        "Animation"
+      ],
+      "why": "Mario and Luigi's star-hopping quest gives the kids animation and family fun, and gives the parents comedy and adventure.",
+      "sources": [
+        {
+          "type": "interest",
+          "person": "Kids"
+        },
+        {
+          "type": "interest",
+          "person": "Parents"
+        }
+      ]
+    },
+    {
+      "id": 1327819,
+      "title": "Hoppers",
+      "year": "2026",
+      "genres": [
+        "Animation",
+        "Adventure",
+        "Comedy",
+        "Family",
+        "Science Fiction"
+      ],
+      "why": "Kids get an animated family story about talking with animals, and parents get the comedy and adventure they're into.",
+      "sources": [
+        {
+          "type": "interest",
+          "person": "Kids"
+        },
+        {
+          "type": "interest",
+          "person": "Parents"
+        }
+      ]
+    },
+    {
+      "id": 774370,
+      "title": "Dog Man",
+      "year": "2025",
+      "genres": [
+        "Family",
+        "Comedy",
+        "Adventure",
+        "Animation",
+        "Action"
+      ],
+      "why": "A half-dog police hero brings the kids animated family laughs and brings the parents comedy and adventure, all from 2025.",
+      "sources": [
+        {
+          "type": "recommended",
+          "person": "Kids",
+          "because": "Paddington 2"
+        }
+      ]
+    },
+    {
+      "id": 1204680,
+      "title": "Coyote vs. Acme",
+      "year": "2026",
+      "genres": [
+        "Comedy",
+        "Adventure",
+        "Family",
+        "Animation"
+      ],
+      "why": "Wile E. Coyote suing Acme gives the kids animated family fun and gives the parents the comedy and adventure they asked for.",
+      "sources": [
+        {
+          "type": "interest",
+          "person": "Kids"
+        },
+        {
+          "type": "interest",
+          "person": "Parents"
+        }
+      ]
+    },
+    {
+      "id": 1184918,
+      "title": "The Wild Robot",
+      "year": "2024",
+      "genres": [
+        "Family",
+        "Animation",
+        "Science Fiction",
+        "Adventure"
+      ],
+      "why": "Kids get an animated family tale of a robot raising a gosling, and parents get adventure, though it's not tagged as comedy.",
+      "sources": [
+        {
+          "type": "interest",
+          "person": "Kids"
+        },
+        {
+          "type": "interest",
+          "person": "Parents"
+        }
+      ]
+    }
+  ],
+  "backups": [
+    {
+      "id": 1297842,
+      "title": "GOAT",
+      "year": "2026",
+      "genres": [
+        "Animation",
+        "Comedy",
+        "Family"
+      ],
+      "why": "A small goat chasing big sports dreams gives the kids animated family fun and the parents comedy, though it isn't tagged as adventure.",
+      "sources": [
+        {
+          "type": "interest",
+          "person": "Kids"
+        },
+        {
+          "type": "interest",
+          "person": "Parents"
+        }
+      ]
+    },
+    {
+      "id": 1007757,
+      "title": "Swapped",
+      "year": "2026",
+      "genres": [
+        "Adventure",
+        "Animation",
+        "Family",
+        "Fantasy"
+      ],
+      "why": "Two rival creatures who magically swap places bring the kids animated family fun and the parents adventure, though it isn't tagged as comedy.",
+      "sources": [
+        {
+          "type": "interest",
+          "person": "Kids"
+        },
+        {
+          "type": "interest",
+          "person": "Parents"
+        }
+      ]
+    },
+    {
+      "id": 823219,
+      "title": "Flow",
+      "year": "2024",
+      "genres": [
+        "Adventure",
+        "Animation",
+        "Family",
+        "Fantasy"
+      ],
+      "why": "Kids get an animated family tale of a cat adrift after a flood, and parents get adventure, though it isn't tagged as comedy.",
+      "sources": [
+        {
+          "type": "interest",
+          "person": "Kids"
+        },
+        {
+          "type": "interest",
+          "person": "Parents"
+        }
+      ]
+    }
+  ],
+  "calls": [
+    {
+      "ms": 21914,
+      "model": "claude-opus-5-5",
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 12482,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "iterations": [
+          {
+            "input_tokens": 12482,
+            "output_tokens": 2431,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message",
+            "model": null
+          }
+        ],
+        "output_tokens": 2431,
+        "output_tokens_details": {
+          "thinking_tokens": 1583
+        },
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "answer": "{\"plan\":\"516729 (Paddington sequel for the kids, comedy-adventure for parents), 315162 (all four genres for both), 1084244 (animated family comedy-adventure for both), 1226863 (animated family comedy-adventure for both), 1327819 (animated family comedy-adventure for both), 774370 (animated family comedy-adventure for both), 1204680 (animated family comedy-adventure for both), 1184918 (animated family adventure, lighter on comedy), backups: 1297842 (animated family comedy, no adventure), 1007757 (animated family adventure), 823219 (animated family adventure)\",\"pick1\":{\"id\":516729,\"why\":\"Kids, you loved Paddington 2, and this sequel takes the Browns to Peru with the comedy and adventure parents enjoy too.\"},\"pick2\":{\"id\":315162,\"why\":\"It covers everything you both like: animated family fun for the kids, plus adventure and comedy for the parents.\"},\"pick3\":{\"id\":1084244,\"why\":\"Woody, Buzz and Jessie return in an animated family film for the kids, with comedy and adventure for the parents.\"},\"pick4\":{\"id\":1226863,\"why\":\"Mario and Luigi's star-hopping quest gives the kids animation and family fun, and gives the parents comedy and adventure.\"},\"pick5\":{\"id\":1327819,\"why\":\"Kids get an animated family story about talking with animals, and parents get the comedy and adventure they're into.\"},\"pick6\":{\"id\":774370,\"why\":\"A half-dog police hero brings the kids animated family laughs and brings the parents comedy and adventure, all from 2025.\"},\"pick7\":{\"id\":1204680,\"why\":\"Wile E. Coyote suing Acme gives the kids animated family fun and gives the parents the comedy and adventure they asked for.\"},\"pick8\":{\"id\":1184918,\"why\":\"Kids get an animated family tale of a robot raising a gosling, and parents get adventure, though it's not tagged as comedy.\"},\"pick9\":{\"id\":1297842,\"why\":\"A small goat chasing big sports dreams gives the kids animated family fun and the parents comedy, though it isn't tagged as adventure.\"},\"pick10\":{\"id\":1007757,\"why\":\"Two rival creatures who magically swap places bring the kids animated family fun and the parents adventure, though it isn't tagged as comedy.\"},\"pick11\":{\"id\":823219,\"why\":\"Kids get an animated family tale of a cat adrift after a flood, and parents get adventure, though it isn't tagged as comedy.\"}}"
+    }
+  ]
+}

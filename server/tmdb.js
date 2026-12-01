@@ -134,10 +134,16 @@ function createTmdbClient(token, cache = loadTmdbCache()) {
   }
 
   // Finds a typed title without a year, preferring an exact title match over the top result.
+  // A year typed in brackets, as in "Spirited Away (2001)", narrows the search instead.
   function findMovie(name) {
+    const [, title = name, year] = name.trim().match(/^(.+?)\s*\((\d{4})\)$/) ?? [];
     return cached(`find:${name}`, async () => {
-      const { results } = await request('/search/movie', { query: name, include_adult: 'false' });
-      const wanted = comparableTitle(name);
+      const { results } = await request('/search/movie', {
+        query: title,
+        ...(year ? { primary_release_year: year } : {}),
+        include_adult: 'false',
+      });
+      const wanted = comparableTitle(title);
       const match = results.find(
         (movie) =>
           comparableTitle(movie.title) === wanted || comparableTitle(movie.original_title) === wanted,

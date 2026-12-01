@@ -1,0 +1,257 @@
+{
+  "id": "messy-1-typos-and-odd-formats",
+  "category": "messy",
+  "candidateCount": 53,
+  "relaxed": false,
+  "stats": {
+    "checked": 57,
+    "notAvailable": 4,
+    "unmatched": 2
+  },
+  "picks": [
+    {
+      "id": 128,
+      "title": "Princess Mononoke",
+      "year": "1997",
+      "genres": [
+        "Adventure",
+        "Fantasy",
+        "Animation"
+      ],
+      "why": "Since Spirited Away landed for you, this 1997 fantasy adventure follows a cursed prince caught between a forest's protector and those destroying it.",
+      "sources": [
+        {
+          "type": "interest",
+          "person": "alex"
+        }
+      ]
+    },
+    {
+      "id": 620249,
+      "title": "The Legend of Hei",
+      "year": "2019",
+      "genres": [
+        "Animation",
+        "Fantasy",
+        "Action",
+        "Adventure"
+      ],
+      "why": "A real surprise in the Spirited Away vein: a 2019 animated fantasy where cat spirit Luo Xiaohei journeys between spirits and humans.",
+      "sources": [
+        {
+          "type": "interest",
+          "person": "alex"
+        }
+      ]
+    },
+    {
+      "id": 121,
+      "title": "The Lord of the Rings: The Two Towers",
+      "year": "2002",
+      "genres": [
+        "Adventure",
+        "Fantasy",
+        "Action"
+      ],
+      "why": "You loved Fellowship, so continue the quest as the Fellowship splits on separate paths toward Isengard and Mordor.",
+      "sources": [
+        {
+          "type": "interest",
+          "person": "alex"
+        },
+        {
+          "type": "recommended",
+          "person": "alex",
+          "because": "The Lord of the Rings: The Fellowship of the Ring"
+        }
+      ]
+    },
+    {
+      "id": 4935,
+      "title": "Howl's Moving Castle",
+      "year": "2004",
+      "genres": [
+        "Fantasy",
+        "Animation",
+        "Adventure"
+      ],
+      "why": "More animated fantasy adventure for your Spirited Away side: a cursed young milliner gets swept up with the wizard Howl.",
+      "sources": [
+        {
+          "type": "interest",
+          "person": "alex"
+        }
+      ]
+    },
+    {
+      "id": 847,
+      "title": "Willow",
+      "year": "1988",
+      "genres": [
+        "Fantasy",
+        "Adventure",
+        "Action"
+      ],
+      "why": "A 1988 fantasy quest with Fellowship echoes: a timid farmer and aspiring sorcerer must protect a prophesied princess from an evil queen.",
+      "sources": [
+        {
+          "type": "recommended",
+          "person": "alex",
+          "because": "The Lord of the Rings: The Fellowship of the Ring"
+        }
+      ]
+    },
+    {
+      "id": 315162,
+      "title": "Puss in Boots: The Last Wish",
+      "year": "2022",
+      "genres": [
+        "Animation",
+        "Adventure",
+        "Fantasy",
+        "Comedy",
+        "Family"
+      ],
+      "why": "A playful fantasy adventure surprise: Puss in Boots, down to his last life, sets out on an epic journey for the mythical Last Wish.",
+      "sources": [
+        {
+          "type": "interest",
+          "person": "alex"
+        }
+      ]
+    },
+    {
+      "id": 497,
+      "title": "The Green Mile",
+      "year": "1999",
+      "genres": [
+        "Fantasy",
+        "Drama",
+        "Crime"
+      ],
+      "why": "Bridging your love of The Godfather and fantasy: a 1999 supernatural death-row tale with crime and drama at its heart.",
+      "sources": [
+        {
+          "type": "interest",
+          "person": "alex"
+        }
+      ]
+    },
+    {
+      "id": 110420,
+      "title": "Wolf Children",
+      "year": "2012",
+      "genres": [
+        "Animation",
+        "Family",
+        "Drama",
+        "Fantasy"
+      ],
+      "why": "For the Spirited Away side of your taste, this 2012 animated fantasy follows a mother raising her half-werewolf son and daughter.",
+      "sources": [
+        {
+          "type": "interest",
+          "person": "alex"
+        }
+      ]
+    }
+  ],
+  "backups": [
+    {
+      "id": 493529,
+      "title": "Dungeons & Dragons: Honor Among Thieves",
+      "year": "2023",
+      "genres": [
+        "Adventure",
+        "Fantasy",
+        "Comedy"
+      ],
+      "why": "If you want lighter fantasy adventure, this 2023 comedy follows a charming thief and unlikely adventurers on an epic heist for a lost relic.",
+      "sources": [
+        {
+          "type": "recommended",
+          "person": "alex",
+          "because": "The Lord of the Rings: The Fellowship of the Ring"
+        }
+      ]
+    },
+    {
+      "id": 122,
+      "title": "The Lord of the Rings: The Return of the King",
+      "year": "2003",
+      "genres": [
+        "Adventure",
+        "Fantasy",
+        "Action"
+      ],
+      "why": "Fellowship's story concludes here, as Frodo and Sam push into Mordor while armies mass for the final battle.",
+      "sources": [
+        {
+          "type": "interest",
+          "person": "alex"
+        },
+        {
+          "type": "recommended",
+          "person": "alex",
+          "because": "The Lord of the Rings: The Fellowship of the Ring"
+        }
+      ]
+    },
+    {
+      "id": 1729,
+      "title": "The Forbidden Kingdom",
+      "year": "2008",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Fantasy"
+      ],
+      "why": "A fantasy adventure detour: a teenager travels back to ancient China on a quest to free the legendary Monkey King.",
+      "sources": [
+        {
+          "type": "recommended",
+          "person": "alex",
+          "because": "The Lord of the Rings: The Fellowship of the Ring"
+        }
+      ]
+    }
+  ],
+  "calls": [
+    {
+      "ms": 18162,
+      "model": "claude-opus-5-5",
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 12655,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "iterations": [
+          {
+            "input_tokens": 12655,
+            "output_tokens": 2111,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message",
+            "model": null
+          }
+        ],
+        "output_tokens": 2111,
+        "output_tokens_details": {
+          "thinking_tokens": 1232
+        },
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "answer": "{\"plan\":\"128 (Miyazaki fantasy for a Spirited Away fan), 620249 (surprise spirit-world animation), 121 (next step after Fellowship), 4935 (more Miyazaki magic), 847 (classic 80s fantasy quest), 315162 (playful fantasy adventure), 497 (fantasy meets crime drama, a nod to The Godfather), 110420 (gentle animated fantasy), backups: 493529 (lighter fantasy heist), 122 (LOTR finale), 1729 (martial-arts fantasy quest)\",\"pick1\":{\"id\":128,\"why\":\"Since Spirited Away landed for you, this 1997 fantasy adventure follows a cursed prince caught between a forest's protector and those destroying it.\"},\"pick2\":{\"id\":620249,\"why\":\"A real surprise in the Spirited Away vein: a 2019 animated fantasy where cat spirit Luo Xiaohei journeys between spirits and humans.\"},\"pick3\":{\"id\":121,\"why\":\"You loved Fellowship, so continue the quest as the Fellowship splits on separate paths toward Isengard and Mordor.\"},\"pick4\":{\"id\":4935,\"why\":\"More animated fantasy adventure for your Spirited Away side: a cursed young milliner gets swept up with the wizard Howl.\"},\"pick5\":{\"id\":847,\"why\":\"A 1988 fantasy quest with Fellowship echoes: a timid farmer and aspiring sorcerer must protect a prophesied princess from an evil queen.\"},\"pick6\":{\"id\":315162,\"why\":\"A playful fantasy adventure surprise: Puss in Boots, down to his last life, sets out on an epic journey for the mythical Last Wish.\"},\"pick7\":{\"id\":497,\"why\":\"Bridging your love of The Godfather and fantasy: a 1999 supernatural death-row tale with crime and drama at its heart.\"},\"pick8\":{\"id\":110420,\"why\":\"For the Spirited Away side of your taste, this 2012 animated fantasy follows a mother raising her half-werewolf son and daughter.\"},\"pick9\":{\"id\":493529,\"why\":\"If you want lighter fantasy adventure, this 2023 comedy follows a charming thief and unlikely adventurers on an epic heist for a lost relic.\"},\"pick10\":{\"id\":122,\"why\":\"Fellowship's story concludes here, as Frodo and Sam push into Mordor while armies mass for the final battle.\"},\"pick11\":{\"id\":1729,\"why\":\"A fantasy adventure detour: a teenager travels back to ancient China on a quest to free the legendary Monkey King.\"}}"
+    }
+  ]
+}

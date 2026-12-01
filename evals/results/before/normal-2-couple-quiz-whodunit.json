@@ -1,0 +1,293 @@
+{
+  "id": "normal-2-couple-quiz-whodunit",
+  "category": "normal",
+  "candidateCount": 32,
+  "relaxed": false,
+  "stats": {
+    "checked": 60,
+    "notAvailable": 4,
+    "unmatched": 0
+  },
+  "picks": [
+    {
+      "id": 11423,
+      "title": "Memories of Murder",
+      "year": "2003",
+      "genres": [
+        "Crime",
+        "Drama",
+        "Thriller"
+      ],
+      "why": "A detective & whodunit hunt: three desperate detectives chase a serial killer in 1980s South Korea. It's a 2003 crime thriller-drama that suits you both.",
+      "sources": [
+        {
+          "type": "interest",
+          "person": "Sam"
+        },
+        {
+          "type": "interest",
+          "person": "Priya"
+        }
+      ]
+    },
+    {
+      "id": 807,
+      "title": "Se7en",
+      "year": "1995",
+      "genres": [
+        "Crime",
+        "Mystery",
+        "Thriller"
+      ],
+      "why": "Detective & whodunit at its darkest: two homicide detectives hunt a sins-themed serial killer, a crime-mystery-thriller you'll both find gripping.",
+      "sources": [
+        {
+          "type": "interest",
+          "person": "Sam"
+        },
+        {
+          "type": "interest",
+          "person": "Priya"
+        }
+      ]
+    },
+    {
+      "id": 146233,
+      "title": "Prisoners",
+      "year": "2013",
+      "genres": [
+        "Drama",
+        "Thriller",
+        "Crime"
+      ],
+      "why": "A 2013 detective & whodunit abduction case pitting father against detective; you get crime-thriller intensity, Sam, and obsessive drama, Priya.",
+      "sources": [
+        {
+          "type": "interest",
+          "person": "Sam"
+        },
+        {
+          "type": "interest",
+          "person": "Priya"
+        }
+      ]
+    },
+    {
+      "id": 15472,
+      "title": "The Girl with the Dragon Tattoo",
+      "year": "2009",
+      "genres": [
+        "Drama",
+        "Thriller",
+        "Crime",
+        "Mystery"
+      ],
+      "why": "Detective & whodunit with amateur sleuths: a journalist and hacker crack a cold-case disappearance in this 2009 crime-mystery-drama-thriller covering both your tastes.",
+      "sources": [
+        {
+          "type": "interest",
+          "person": "Sam"
+        },
+        {
+          "type": "interest",
+          "person": "Priya"
+        }
+      ]
+    },
+    {
+      "id": 2118,
+      "title": "L.A. Confidential",
+      "year": "1997",
+      "genres": [
+        "Crime",
+        "Mystery",
+        "Thriller"
+      ],
+      "why": "Three detectives in 1950s L.A. uncover the conspiracy behind diner slayings, a detective & whodunit matching your crime, thriller and mystery interests.",
+      "sources": [
+        {
+          "type": "interest",
+          "person": "Sam"
+        },
+        {
+          "type": "interest",
+          "person": "Priya"
+        }
+      ]
+    },
+    {
+      "id": 829,
+      "title": "Chinatown",
+      "year": "1974",
+      "genres": [
+        "Crime",
+        "Mystery",
+        "Thriller"
+      ],
+      "why": "Picked because you loved Zodiac, Sam: private eye Jake Gittes uncovers deadly deceits and scandal in a detective & whodunit crime mystery.",
+      "sources": [
+        {
+          "type": "recommended",
+          "person": "Sam",
+          "because": "Zodiac"
+        },
+        {
+          "type": "interest",
+          "person": "Sam"
+        },
+        {
+          "type": "interest",
+          "person": "Priya"
+        }
+      ]
+    },
+    {
+      "id": 111083,
+      "title": "The Body",
+      "year": "2012",
+      "genres": [
+        "Thriller",
+        "Mystery"
+      ],
+      "why": "A 2012 detective & whodunit: an inspector probes a body vanishing from the morgue, fitting your era, Priya, and your thrillers, Sam.",
+      "sources": [
+        {
+          "type": "interest",
+          "person": "Sam"
+        },
+        {
+          "type": "interest",
+          "person": "Priya"
+        }
+      ]
+    },
+    {
+      "id": 77,
+      "title": "Memento",
+      "year": "2000",
+      "genres": [
+        "Mystery",
+        "Thriller"
+      ],
+      "why": "Amateur-sleuth whodunit from 2000: a man with short-term memory loss hunts his wife's killer, a mystery-thriller gripping enough for you both.",
+      "sources": [
+        {
+          "type": "interest",
+          "person": "Sam"
+        },
+        {
+          "type": "interest",
+          "person": "Priya"
+        }
+      ]
+    }
+  ],
+  "backups": [
+    {
+      "id": 10633,
+      "title": "In the Heat of the Night",
+      "year": "1967",
+      "genres": [
+        "Crime",
+        "Drama",
+        "Mystery"
+      ],
+      "why": "Detective & whodunit: Philadelphia detective Virgil Tibbs hunts a killer in Sparta, Mississippi. Its crime, drama and mystery cover both your tastes.",
+      "sources": [
+        {
+          "type": "interest",
+          "person": "Sam"
+        },
+        {
+          "type": "interest",
+          "person": "Priya"
+        }
+      ]
+    },
+    {
+      "id": 984,
+      "title": "Dirty Harry",
+      "year": "1971",
+      "genres": [
+        "Action",
+        "Crime",
+        "Thriller"
+      ],
+      "why": "Recommended because you loved Zodiac, Sam: in this detective crime thriller, cop Harry Callahan hunts the psychopath Scorpio across San Francisco.",
+      "sources": [
+        {
+          "type": "recommended",
+          "person": "Sam",
+          "because": "Zodiac"
+        },
+        {
+          "type": "interest",
+          "person": "Sam"
+        },
+        {
+          "type": "interest",
+          "person": "Priya"
+        }
+      ]
+    },
+    {
+      "id": 567,
+      "title": "Rear Window",
+      "year": "1954",
+      "genres": [
+        "Thriller",
+        "Mystery",
+        "Drama"
+      ],
+      "why": "Amateur-sleuth whodunit: a wheelchair-bound photographer becomes convinced a neighbor committed murder, a tense thriller-mystery-drama spanning both your tastes.",
+      "sources": [
+        {
+          "type": "interest",
+          "person": "Sam"
+        },
+        {
+          "type": "interest",
+          "person": "Priya"
+        }
+      ]
+    }
+  ],
+  "calls": [
+    {
+      "ms": 50653,
+      "model": "claude-opus-5-5",
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 8137,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "iterations": [
+          {
+            "input_tokens": 8137,
+            "output_tokens": 6008,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message",
+            "model": null
+          }
+        ],
+        "output_tokens": 6008,
+        "output_tokens_details": {
+          "thinking_tokens": 4907
+        },
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "answer": "{\"plan\":\"1. 11423 Memories of Murder: serial-killer detective case for both. 2. 807 Se7en: dark crime-mystery for both. 3. 146233 Prisoners: 2013 abduction case for both. 4. 15472 The Girl with the Dragon Tattoo: cold case with all four genres. 5. 2118 L.A. Confidential: detective conspiracy for both. 6. 829 Chinatown: private eye, recommended from Sam's Zodiac. 7. 111083 The Body: 2012 inspector mystery. 8. 77 Memento: 2000 amateur-sleuth thriller. Backups: 9. 10633 In the Heat of the Night: crime-drama detective. 10. 984 Dirty Harry: Sam's Zodiac link. 11. 567 Rear Window: amateur sleuth.\",\"pick1\":{\"id\":11423,\"why\":\"A detective & whodunit hunt: three desperate detectives chase a serial killer in 1980s South Korea. It's a 2003 crime thriller-drama that suits you both.\"},\"pick2\":{\"id\":807,\"why\":\"Detective & whodunit at its darkest: two homicide detectives hunt a sins-themed serial killer, a crime-mystery-thriller you'll both find gripping.\"},\"pick3\":{\"id\":146233,\"why\":\"A 2013 detective & whodunit abduction case pitting father against detective; you get crime-thriller intensity, Sam, and obsessive drama, Priya.\"},\"pick4\":{\"id\":15472,\"why\":\"Detective & whodunit with amateur sleuths: a journalist and hacker crack a cold-case disappearance in this 2009 crime-mystery-drama-thriller covering both your tastes.\"},\"pick5\":{\"id\":2118,\"why\":\"Three detectives in 1950s L.A. uncover the conspiracy behind diner slayings, a detective & whodunit matching your crime, thriller and mystery interests.\"},\"pick6\":{\"id\":829,\"why\":\"Picked because you loved Zodiac, Sam: private eye Jake Gittes uncovers deadly deceits and scandal in a detective & whodunit crime mystery.\"},\"pick7\":{\"id\":111083,\"why\":\"A 2012 detective & whodunit: an inspector probes a body vanishing from the morgue, fitting your era, Priya, and your thrillers, Sam.\"},\"pick8\":{\"id\":77,\"why\":\"Amateur-sleuth whodunit from 2000: a man with short-term memory loss hunts his wife's killer, a mystery-thriller gripping enough for you both.\"},\"pick9\":{\"id\":10633,\"why\":\"Detective & whodunit: Philadelphia detective Virgil Tibbs hunts a killer in Sparta, Mississippi. Its crime, drama and mystery cover both your tastes.\"},\"pick10\":{\"id\":984,\"why\":\"Recommended because you loved Zodiac, Sam: in this detective crime thriller, cop Harry Callahan hunts the psychopath Scorpio across San Francisco.\"},\"pick11\":{\"id\":567,\"why\":\"Amateur-sleuth whodunit: a wheelchair-bound photographer becomes convinced a neighbor committed murder, a tense thriller-mystery-drama spanning both your tastes.\"}}"
+    }
+  ]
+}

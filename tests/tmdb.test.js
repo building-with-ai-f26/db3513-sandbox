@@ -151,6 +151,17 @@ test('finds a typed title without a year, preferring an exact match', async (t) 
   assert.ok(!new URL(requests[0].url).searchParams.has('primary_release_year'));
 });
 
+test('a year typed in brackets after a title narrows the search instead of being searched for', async (t) => {
+  const requests = stubFetch(t, [{ body: { results: [movie('Spirited Away', '2001-07-20')] } }]);
+
+  const match = await createTmdbClient('token', {}).findMovie('Spirited Away (2001)');
+
+  assert.equal(match.title, 'Spirited Away');
+  const params = new URL(requests[0].url).searchParams;
+  assert.equal(params.get('query'), 'Spirited Away');
+  assert.equal(params.get('primary_release_year'), '2001');
+});
+
 test('falls back to the top result when no title matches exactly', async (t) => {
   stubFetch(t, [{ body: { results: [movie('Alpha Returns', '2005-01-01')] } }]);
 

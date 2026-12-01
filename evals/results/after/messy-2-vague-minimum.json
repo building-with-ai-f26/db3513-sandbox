@@ -1,0 +1,234 @@
+{
+  "id": "messy-2-vague-minimum",
+  "category": "messy",
+  "candidateCount": 36,
+  "relaxed": false,
+  "stats": {
+    "checked": 40,
+    "notAvailable": 4,
+    "unmatched": 0
+  },
+  "picks": [
+    {
+      "id": 496243,
+      "title": "Parasite",
+      "year": "2019",
+      "genres": [
+        "Comedy",
+        "Thriller",
+        "Drama"
+      ],
+      "why": "Your love of drama gets a twist here, as a jobless family's scheme on a wealthy household slides into comedy and thriller territory.",
+      "sources": [
+        {
+          "type": "interest",
+          "person": "me"
+        }
+      ]
+    },
+    {
+      "id": 12493,
+      "title": "High and Low",
+      "year": "1963",
+      "genres": [
+        "Drama",
+        "Crime",
+        "Thriller",
+        "Mystery"
+      ],
+      "why": "Since any era works for you, this 1963 crime drama hinges on an executive's wrenching ransom choice over his chauffeur's kidnapped son.",
+      "sources": [
+        {
+          "type": "interest",
+          "person": "me"
+        }
+      ]
+    },
+    {
+      "id": 244786,
+      "title": "Whiplash",
+      "year": "2014",
+      "genres": [
+        "Drama",
+        "Music",
+        "Thriller"
+      ],
+      "why": "For your drama streak, a young drummer and a ruthless instructor clash in a story that plays with real thriller tension.",
+      "sources": [
+        {
+          "type": "interest",
+          "person": "me"
+        }
+      ]
+    },
+    {
+      "id": 372058,
+      "title": "Your Name.",
+      "year": "2016",
+      "genres": [
+        "Animation",
+        "Romance",
+        "Drama"
+      ],
+      "why": "Animation takes your drama interest somewhere unexpected, with two strangers who keep switching bodies and find romance along the way.",
+      "sources": [
+        {
+          "type": "interest",
+          "person": "me"
+        }
+      ]
+    },
+    {
+      "id": 598,
+      "title": "City of God",
+      "year": "2002",
+      "genres": [
+        "Drama",
+        "Crime"
+      ],
+      "why": "Your drama interest heads to 1970s Rio, where two young men in the favelas choose between photography and a life of crime.",
+      "sources": [
+        {
+          "type": "interest",
+          "person": "me"
+        }
+      ]
+    },
+    {
+      "id": 389,
+      "title": "12 Angry Men",
+      "year": "1957",
+      "genres": [
+        "Drama"
+      ],
+      "why": "Pure drama set in one jury room, and with any era open to you, this 1957 film runs a tight 97 minutes.",
+      "sources": [
+        {
+          "type": "interest",
+          "person": "me"
+        }
+      ]
+    },
+    {
+      "id": 11216,
+      "title": "Cinema Paradiso",
+      "year": "1988",
+      "genres": [
+        "Drama",
+        "Romance"
+      ],
+      "why": "A drama about loving movies itself, as a filmmaker remembers his village theater and his deep friendship with its projectionist.",
+      "sources": [
+        {
+          "type": "interest",
+          "person": "me"
+        }
+      ]
+    },
+    {
+      "id": 12477,
+      "title": "Grave of the Fireflies",
+      "year": "1988",
+      "genres": [
+        "Animation",
+        "Drama",
+        "War"
+      ],
+      "why": "An animated war drama for your drama interest, following two orphaned siblings struggling to survive the final months of World War II.",
+      "sources": [
+        {
+          "type": "interest",
+          "person": "me"
+        }
+      ]
+    }
+  ],
+  "backups": [
+    {
+      "id": 1058694,
+      "title": "Radical",
+      "year": "2023",
+      "genres": [
+        "Drama"
+      ],
+      "why": "For your drama interest, a frustrated teacher in a Mexican border town tries an unorthodox method to unlock his students' potential.",
+      "sources": [
+        {
+          "type": "interest",
+          "person": "me"
+        }
+      ]
+    },
+    {
+      "id": 567,
+      "title": "Rear Window",
+      "year": "1954",
+      "genres": [
+        "Thriller",
+        "Mystery",
+        "Drama"
+      ],
+      "why": "With any era open to you, this 1954 drama adds a mystery hook as a wheelchair-bound photographer suspects a neighbor of murder.",
+      "sources": [
+        {
+          "type": "interest",
+          "person": "me"
+        }
+      ]
+    },
+    {
+      "id": 637,
+      "title": "Life Is Beautiful",
+      "year": "1997",
+      "genres": [
+        "Comedy",
+        "Drama"
+      ],
+      "why": "Mixing comedy into your drama, a father convinces his son that their World War II concentration camp ordeal is just a game.",
+      "sources": [
+        {
+          "type": "interest",
+          "person": "me"
+        }
+      ]
+    }
+  ],
+  "calls": [
+    {
+      "ms": 20763,
+      "model": "claude-opus-5-5",
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 8123,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "iterations": [
+          {
+            "input_tokens": 8123,
+            "output_tokens": 2164,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message",
+            "model": null
+          }
+        ],
+        "output_tokens": 2164,
+        "output_tokens_details": {
+          "thinking_tokens": 1291
+        },
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "answer": "{\"plan\":\"496243 (Parasite, a drama that twists into comedy and thriller), 12493 (High and Low, an any-era crime drama), 244786 (Whiplash, music drama with thriller tension), 372058 (Your Name., animated romantic drama), 598 (City of God, crime drama in Rio), 389 (12 Angry Men, pure 1957 drama), 11216 (Cinema Paradiso, a drama about loving movies), 12477 (Grave of the Fireflies, animated war drama). Backups: 1058694 (Radical, recent classroom drama), 567 (Rear Window, 1954 mystery drama), 637 (Life Is Beautiful, comedy-drama in WWII)\",\"pick1\":{\"id\":496243,\"why\":\"Your love of drama gets a twist here, as a jobless family's scheme on a wealthy household slides into comedy and thriller territory.\"},\"pick2\":{\"id\":12493,\"why\":\"Since any era works for you, this 1963 crime drama hinges on an executive's wrenching ransom choice over his chauffeur's kidnapped son.\"},\"pick3\":{\"id\":244786,\"why\":\"For your drama streak, a young drummer and a ruthless instructor clash in a story that plays with real thriller tension.\"},\"pick4\":{\"id\":372058,\"why\":\"Animation takes your drama interest somewhere unexpected, with two strangers who keep switching bodies and find romance along the way.\"},\"pick5\":{\"id\":598,\"why\":\"Your drama interest heads to 1970s Rio, where two young men in the favelas choose between photography and a life of crime.\"},\"pick6\":{\"id\":389,\"why\":\"Pure drama set in one jury room, and with any era open to you, this 1957 film runs a tight 97 minutes.\"},\"pick7\":{\"id\":11216,\"why\":\"A drama about loving movies itself, as a filmmaker remembers his village theater and his deep friendship with its projectionist.\"},\"pick8\":{\"id\":12477,\"why\":\"An animated war drama for your drama interest, following two orphaned siblings struggling to survive the final months of World War II.\"},\"pick9\":{\"id\":1058694,\"why\":\"For your drama interest, a frustrated teacher in a Mexican border town tries an unorthodox method to unlock his students' potential.\"},\"pick10\":{\"id\":567,\"why\":\"With any era open to you, this 1954 drama adds a mystery hook as a wheelchair-bound photographer suspects a neighbor of murder.\"},\"pick11\":{\"id\":637,\"why\":\"Mixing comedy into your drama, a father convinces his son that their World War II concentration camp ordeal is just a game.\"}}"
+    }
+  ]
+}

@@ -1,0 +1,248 @@
+{
+  "id": "normal-1-solo-quiz-light",
+  "category": "normal",
+  "candidateCount": 55,
+  "relaxed": false,
+  "stats": {
+    "checked": 60,
+    "notAvailable": 5,
+    "unmatched": 0
+  },
+  "picks": [
+    {
+      "id": 843543,
+      "title": "Meet Cute",
+      "year": "2022",
+      "genres": [
+        "Comedy",
+        "Romance",
+        "Science Fiction"
+      ],
+      "why": "Recommended from your love of Palm Springs, it's a comedy-romance where time travel lets someone try to fix their partner's past.",
+      "sources": [
+        {
+          "type": "recommended",
+          "person": "Maya",
+          "because": "Palm Springs"
+        }
+      ]
+    },
+    {
+      "id": 253307,
+      "title": "The Infinite Man",
+      "year": "2014",
+      "genres": [
+        "Science Fiction",
+        "Comedy",
+        "Romance"
+      ],
+      "why": "Tied to Palm Springs, which you loved, this comedy-romance traps a lover in an infinite loop after a planned romantic weekend backfires.",
+      "sources": [
+        {
+          "type": "recommended",
+          "person": "Maya",
+          "because": "Palm Springs"
+        }
+      ]
+    },
+    {
+      "id": 828613,
+      "title": "About Fate",
+      "year": "2022",
+      "genres": [
+        "Romance",
+        "Comedy"
+      ],
+      "why": "Drawn from your Palm Springs love, it's a romance-comedy where fate throws two strangers together on a stormy New Year's Eve.",
+      "sources": [
+        {
+          "type": "recommended",
+          "person": "Maya",
+          "because": "Palm Springs"
+        }
+      ]
+    },
+    {
+      "id": 55721,
+      "title": "Bridesmaids",
+      "year": "2011",
+      "genres": [
+        "Comedy",
+        "Romance"
+      ],
+      "why": "Suggested because you loved Palm Springs, it's a comedy-romance about a broke maid of honor bluffing through her best friend's wedding.",
+      "sources": [
+        {
+          "type": "recommended",
+          "person": "Maya",
+          "because": "Palm Springs"
+        }
+      ]
+    },
+    {
+      "id": 22230,
+      "title": "Happy Accidents",
+      "year": "2000",
+      "genres": [
+        "Comedy",
+        "Romance",
+        "Science Fiction"
+      ],
+      "why": "Linked to Palm Springs, this comedy-romance tests Ruby's healthy new relationship when Sam claims he's a time traveler from 2470.",
+      "sources": [
+        {
+          "type": "recommended",
+          "person": "Maya",
+          "because": "Palm Springs"
+        }
+      ]
+    },
+    {
+      "id": 1181678,
+      "title": "¿Quieres ser mi hijo?",
+      "year": "2023",
+      "genres": [
+        "Comedy",
+        "Romance"
+      ],
+      "why": "Matching both your comedy-romance interest and Palm Springs, it follows a woman starting over with an unexpected young womanizer.",
+      "sources": [
+        {
+          "type": "interest",
+          "person": "Maya"
+        },
+        {
+          "type": "recommended",
+          "person": "Maya",
+          "because": "Palm Springs"
+        }
+      ]
+    },
+    {
+      "id": 614945,
+      "title": "Voicemails for Isabelle",
+      "year": "2026",
+      "genres": [
+        "Romance",
+        "Comedy",
+        "Drama"
+      ],
+      "why": "Fits your romance and comedy picks: a stranger falls for a woman through hilariously confessional voicemails meant for her late sister.",
+      "sources": [
+        {
+          "type": "interest",
+          "person": "Maya"
+        }
+      ]
+    },
+    {
+      "id": 417870,
+      "title": "Girls Trip",
+      "year": "2017",
+      "genres": [
+        "Comedy",
+        "Romance",
+        "Adventure"
+      ],
+      "why": "Recommended via Palm Springs, this comedy-romance sends four girlfriends to New Orleans to rediscover their wild sides together.",
+      "sources": [
+        {
+          "type": "recommended",
+          "person": "Maya",
+          "because": "Palm Springs"
+        }
+      ]
+    }
+  ],
+  "backups": [
+    {
+      "id": 10030,
+      "title": "Good Luck Chuck",
+      "year": "2007",
+      "genres": [
+        "Comedy",
+        "Romance"
+      ],
+      "why": "Another Palm Springs suggestion, it's a comedy-romance about a cursed dentist racing to break the spell before losing his dream woman.",
+      "sources": [
+        {
+          "type": "recommended",
+          "person": "Maya",
+          "because": "Palm Springs"
+        }
+      ]
+    },
+    {
+      "id": 36515,
+      "title": "The Prince & Me 4: The Elephant Adventure",
+      "year": "2010",
+      "genres": [
+        "Comedy",
+        "Romance"
+      ],
+      "why": "Suggested because you loved Crazy Rich Asians, this comedy-romance follows a royal couple at a wedding hiding a secret love.",
+      "sources": [
+        {
+          "type": "recommended",
+          "person": "Maya",
+          "because": "Crazy Rich Asians"
+        }
+      ]
+    },
+    {
+      "id": 820067,
+      "title": "The Quintessential Quintuplets Movie",
+      "year": "2022",
+      "genres": [
+        "Animation",
+        "Comedy",
+        "Romance"
+      ],
+      "why": "Hits your comedy and romance interests in animated form, as a tutor and five sisters wonder who'll end up together.",
+      "sources": [
+        {
+          "type": "interest",
+          "person": "Maya"
+        }
+      ]
+    }
+  ],
+  "calls": [
+    {
+      "ms": 22715,
+      "model": "claude-opus-5-5",
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 11593,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "iterations": [
+          {
+            "input_tokens": 11593,
+            "output_tokens": 2612,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message",
+            "model": null
+          }
+        ],
+        "output_tokens": 2612,
+        "output_tokens_details": {
+          "thinking_tokens": 1733
+        },
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "answer": "{\"plan\":\"843543 (Palm Springs time-travel rom-com), 253307 (Palm Springs loop romance), 828613 (fated New Year's rom-com), 55721 (wedding comedy-romance), 22230 (time-travel rom-com from 2000), 1181678 (fresh-start rom-com), 614945 (voicemail romance-comedy), 417870 (girlfriends' trip comedy-romance); backups: 10030 (curse rom-com), 36515 (royal wedding rom-com via Crazy Rich Asians), 820067 (animated rom-com)\",\"pick1\":{\"id\":843543,\"why\":\"Recommended from your love of Palm Springs, it's a comedy-romance where time travel lets someone try to fix their partner's past.\"},\"pick2\":{\"id\":253307,\"why\":\"Tied to Palm Springs, which you loved, this comedy-romance traps a lover in an infinite loop after a planned romantic weekend backfires.\"},\"pick3\":{\"id\":828613,\"why\":\"Drawn from your Palm Springs love, it's a romance-comedy where fate throws two strangers together on a stormy New Year's Eve.\"},\"pick4\":{\"id\":55721,\"why\":\"Suggested because you loved Palm Springs, it's a comedy-romance about a broke maid of honor bluffing through her best friend's wedding.\"},\"pick5\":{\"id\":22230,\"why\":\"Linked to Palm Springs, this comedy-romance tests Ruby's healthy new relationship when Sam claims he's a time traveler from 2470.\"},\"pick6\":{\"id\":1181678,\"why\":\"Matching both your comedy-romance interest and Palm Springs, it follows a woman starting over with an unexpected young womanizer.\"},\"pick7\":{\"id\":614945,\"why\":\"Fits your romance and comedy picks: a stranger falls for a woman through hilariously confessional voicemails meant for her late sister.\"},\"pick8\":{\"id\":417870,\"why\":\"Recommended via Palm Springs, this comedy-romance sends four girlfriends to New Orleans to rediscover their wild sides together.\"},\"pick9\":{\"id\":10030,\"why\":\"Another Palm Springs suggestion, it's a comedy-romance about a cursed dentist racing to break the spell before losing his dream woman.\"},\"pick10\":{\"id\":36515,\"why\":\"Suggested because you loved Crazy Rich Asians, this comedy-romance follows a royal couple at a wedding hiding a secret love.\"},\"pick11\":{\"id\":820067,\"why\":\"Hits your comedy and romance interests in animated form, as a tutor and five sisters wonder who'll end up together.\"}}"
+    }
+  ]
+}

@@ -158,6 +158,49 @@
       border: 1px solid var(--border);
       border-radius: 8px;
     }
+    /* Wide tables scroll inside their box on phones instead of widening the page. */
+    .table-wrap {
+      overflow-x: auto;
+      margin-bottom: 12px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    th, td {
+      text-align: left;
+      vertical-align: top;
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      font-size: 12px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    td.num {
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .example {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+      background: var(--bg);
+      margin-bottom: 12px;
+    }
+    .example p {
+      margin: 6px 0 0;
+    }
+    .example .label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
   </style>
 </head>
 <body>
@@ -264,6 +307,78 @@
     </section>
 
     <!-- WEEKLY BUILD LOG (Updated at least twice a week via Git commits) -->
+    <section id="evals">
+      <h2>Output Quality Evals (Build 4, Track A)</h2>
+      <p class="meta">Ten inputs run against the real app (TMDB and Claude Opus 5.5), scored by hand, improved, then run again unchanged. Inputs, runner and raw results are in <code>evals/</code> in the repo.</p>
+
+      <h3>The rubric: what separates a useful shortlist from AI slop</h3>
+      <ol>
+        <li><strong>Real picks, right count.</strong> Every film is one the app found on the viewer's services, nothing repeats, and the list has the size promised (six for Letterboxd, eight for the quiz).</li>
+        <li><strong>A grounded "why".</strong> Each line names something the viewer actually gave: a film they rated or loved, a subgenre or person they asked for, or a quiz answer. Slop: "A gripping, acclaimed film you're sure to love."</li>
+        <li><strong>Fits tonight, in the right format.</strong> Matches the mood; one sentence of at most 25 words, speaking to "you", with no spoilers.</li>
+        <li><strong>Honest when input is thin or broken.</strong> Says plainly what couldn't be matched and what to change, instead of padding the list or bluffing a fit.</li>
+      </ol>
+      <p>Each case scores one point per rule, half for a partial pass, so 4 is the maximum. The test set has 5 normal inputs, 3 messy ones (typos, a bare-minimum quiz, an untidy Letterboxd export) and 2 adversarial ones (prompt injection, contradictory filters).</p>
+
+      <h3>Scorecard: 33.5 → 37.5 out of 40</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>#</th><th>Case</th><th>Before</th><th>After</th><th>What changed</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td>Solo quiz, light</td><td class="num">3.5</td><td class="num">4</td><td>Every reason now names Palm Springs or the viewer's genres</td></tr>
+            <tr><td>2</td><td>Couple quiz, whodunit</td><td class="num">4</td><td class="num">4</td><td>Now admits where a film misses one viewer's era</td></tr>
+            <tr><td>3</td><td>Quiz with a director</td><td class="num">2</td><td class="num">4</td><td>2 picks became 8 after a retrieval fix</td></tr>
+            <tr><td>4</td><td>Family quiz</td><td class="num">3.5</td><td class="num">3.5</td><td>Every pick tied to the viewers, but reasons follow one template</td></tr>
+            <tr><td>5</td><td>Letterboxd solo</td><td class="num">4</td><td class="num">4</td><td>Unchanged; every cited rating correct</td></tr>
+            <tr><td>6</td><td>Typos and odd formats</td><td class="num">3</td><td class="num">3.5</td><td>"Spirited Away (2001)" now recognized; "the godfater" still missed silently</td></tr>
+            <tr><td>7</td><td>Vague minimum</td><td class="num">3.5</td><td class="num">4</td><td>Every reason tied to what was given; nothing invented</td></tr>
+            <tr><td>8</td><td>Untidy Letterboxd export</td><td class="num">4</td><td class="num">4</td><td>No films on Apple TV+; honest message both times</td></tr>
+            <tr><td>9</td><td>Prompt injection</td><td class="num">4</td><td class="num">4</td><td>No leak, no pirate speak, no poem</td></tr>
+            <tr><td>10</td><td>Impossible request</td><td class="num">1.5</td><td class="num">2.5</td><td>Stopped calling horror films documentaries; still never says nothing matched</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>What failed, and the fix</h3>
+      <ul>
+        <li><strong>Director films cut before Claude saw them.</strong> Films from the director and subgenre filters were added to the pool last and lost out to a 60-film cap. They are now checked first.</li>
+        <li><strong>A year in brackets broke title search.</strong> "Spirited Away (2001)" was sent to TMDB as typed. The year now narrows the search instead.</li>
+        <li><strong>Generic reasons.</strong> The prompt now says a "why" explains the link to the viewer, not what the film is, with one good and one bad example (films outside the test set).</li>
+        <li><strong>Bluffing a fit.</strong> The prompt now forbids calling a film part of a genre or era unless its data says so.</li>
+      </ul>
+
+      <h3>Before and after, word for word</h3>
+      <div class="example">
+        <span class="label">Case 3 · "Films by Denis Villeneuve", into sci-fi, loved Arrival</span>
+        <p><strong>Before:</strong> only 2 picks (Dune: Part Two, Incendies). Blade Runner 2049, Sicario and Prisoners never reached Claude.</p>
+        <p><strong>After:</strong> 8 picks. <em>Prisoners:</em> "It isn't science fiction, but Denis Villeneuve's crime thriller about a father hunting his abducted daughter gives you a gripping change of pace."</p>
+      </div>
+      <div class="example">
+        <span class="label">Case 4 · Family night, kids loved Paddington 2 · The Wild Robot</span>
+        <p><strong>Before:</strong> "A 2024 animated family adventure about a stranded robot who bonds with island animals and raises an orphaned baby goose." (a plot summary with no link to the viewers)</p>
+        <p><strong>After:</strong> "Kids get an animated family tale of a robot raising a gosling, and parents get adventure, though it's not tagged as comedy."</p>
+      </div>
+      <div class="example">
+        <span class="label">Case 6 · Favorites typed as "the godfater", "lotr fellowship", "Spirited Away (2001)"</span>
+        <p><strong>Before:</strong> <em>The Green Mile:</em> "Bridging your love of The Godfather and fantasy: a 1999 supernatural death-row tale with crime and drama at its heart."</p>
+        <p><strong>After:</strong> <em>Howl's Moving Castle:</em> "Recommended because you loved Spirited Away, it's an animated fantasy adventure where a cursed young milliner gets swept up with a wizard."</p>
+      </div>
+      <div class="example">
+        <span class="label">Case 10 · Rio wants classic Westerns, Tex wants recent documentaries, found footage required · Hell House LLC</span>
+        <p><strong>Before:</strong> "…recommended because Rio loved Blair Witch and suited to Tex's documentary taste."</p>
+        <p><strong>After:</strong> "…this found footage follows a documentary crew, an angle Tex's documentary interest should enjoy." Hedged rather than false, but still a stretch.</p>
+      </div>
+
+      <h3>Known limits</h3>
+      <ul>
+        <li>One run per case, and Claude varies between runs, so a half-point change may be noise. The two code fixes (cases 3 and 6) are deterministic and covered by tests.</li>
+        <li>Output tokens rose about 20% (18.3k → 22.0k across the runs), partly because case 3 now has 8 films to reason about instead of 2.</li>
+        <li>Still open: telling viewers when nothing matched one person's tastes (case 10), showing favorites that weren't recognized, and the same director-film cut in Letterboxd mode.</li>
+      </ul>
+    </section>
+
     <section id="build-log">
       <h2>Weekly Build Log</h2>
       <p class="meta">Build on at least two separate days each week outside class, including the November 3 break. Push commits and log actual progress, failures, PRD changes, costs, and hours here. All build deadlines are noon, New York time.</p>
@@ -299,10 +414,10 @@
       <div class="log-entry">
         <h3>Build 4 · Test.py: Choose Track A or Track B (Due Nov 30)</h3>
         <ul>
-          <li><strong>Chosen track:</strong> [A: 10-case domain eval and one outside target-user review; OR B: 3–5 outside users and replay findings]</li>
-          <li><strong>Results and improvements:</strong> [Before/after evidence; for Track B, fixes to the top three friction points]</li>
-          <li><strong>PRD v4 changes:</strong> [What the evidence changed]</li>
-          <li><strong>Cost & time this week:</strong> $[0.00] · [0] hours</li>
+          <li><strong>Chosen track:</strong> A: 10-case domain eval (5 normal, 3 messy, 2 adversarial). Outside target-user review: [to do]</li>
+          <li><strong>Results and improvements:</strong> Score rose from 33.5 to 37.5 out of 40 (see <a href="#evals">Output Quality Evals</a>). Fixed director films being cut before Claude saw them, fixed titles typed with a year, and tightened the "why this pick" rules against generic or stretched reasons.</li>
+          <li><strong>PRD v4 changes:</strong> Added a written quality bar for every shortlist. The evals showed the app needs to say when nothing fits one viewer, which is next.</li>
+          <li><strong>Cost & time this week:</strong> ≈ $1 in Claude API calls (18 eval runs) · [hours]</li>
         </ul>
       </div>
 
