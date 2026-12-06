@@ -261,15 +261,50 @@ test('a group labels a pick for everyone, for some of them, or for one person', 
   assert.deepEqual(picks.map(({ label }) => label), ['Everyone', 'Sam and Alex', "Jo's pick"]);
 });
 
-test('a group is asked to put shared films first and give every viewer a pick of their own', async () => {
+const BOTH = [{ type: 'watchlist', person: 'Sam' }, { type: 'watchlist', person: 'Alex' }];
+const alone = (person) => [{ type: 'watchlist', person }];
+
+test('a group is asked for half shared films and the rest split evenly between the viewers', async () => {
   const group = fakeClaude(reply(SIX_PICKS));
-  await shortlist(group, { people: [SAM, ALEX] });
+  await shortlist(group, { people: [SAM, ALEX], candidates: CANDIDATES.map(({ id }) => film(id, BOTH)) });
   const solo = fakeClaude(reply(SIX_PICKS));
   await shortlist(solo);
 
-  assert.match(group.requests[0].system, /fit everyone first/);
-  assert.match(group.requests[0].system, /every viewer has at least one pick/);
-  assert.doesNotMatch(solo.requests[0].system, /every viewer/);
+  assert.match(group.requests[0].system, /Balance the first 6 picks: 3 that fit everyone, and at least 1 of each viewer's own picks/);
+  assert.match(group.requests[0].system, /to that viewer by name/);
+  assert.doesNotMatch(solo.requests[0].system, /each viewer/);
+  assert.doesNotMatch(solo.requests[0].system, /fit everyone/);
+});
+
+test('when no film fits everyone, a group gets picks split between them, each written to one viewer', async () => {
+  const candidates = CANDIDATES.map(({ id }) => film(id, alone(id % 2 ? 'Sam' : 'Alex')));
+  const group = fakeClaude(reply(SIX_PICKS));
+  await shortlist(group, { people: [SAM, ALEX], candidates });
+  const { system } = group.requests[0];
+
+  assert.match(system, /No candidate fits every viewer/);
+  assert.match(system, /at least 3 of each viewer's own picks/);
+  assert.match(system, /to that viewer by name/);
+  assert.doesNotMatch(system, /that fit everyone/);
+});
+
+test("a group's shortlist is rebalanced from the backups when Claude's ranking leans one way", async () => {
+  // 1-6 fit both, 7-9 are Sam's, 10-12 are Alex's. Claude ranks every shared film first.
+  const candidates = CANDIDATES.map(({ id }) => film(id, id <= 6 ? BOTH : alone(id <= 9 ? 'Sam' : 'Alex')));
+  const ranked = [1, 2, 3, 4, 5, 6, 7, 8, 10].map(pick);
+
+  const { picks, backups } = await shortlist(fakeClaude(reply(ranked)), { people: [SAM, ALEX], candidates });
+
+  // 3 shared and 1 each are kept, then the best-ranked leftover fills the last slot.
+  assert.deepEqual(picks.map(({ id }) => id), [1, 2, 3, 4, 7, 10]);
+  assert.deepEqual(picks.map(({ label }) => label), ['Both of you', 'Both of you', 'Both of you', 'Both of you', "Sam's pick", "Alex's pick"]);
+  assert.deepEqual(backups.map(({ id }) => id), [5, 6, 8]);
+});
+
+test("a solo shortlist keeps Claude's order", async () => {
+  const { picks } = await shortlist(fakeClaude(reply(SIX_PICKS)));
+
+  assert.deepEqual(picks.map(({ id }) => id), [6, 5, 4, 3, 2, 1]);
 });
 
 test('Claude sees everyone a film suits, even in a group of six', async () => {

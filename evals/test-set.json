@@ -1,5 +1,5 @@
 {
-  "about": "Nine quiz inputs for checking shortlist quality against the four rules: 1 real candidates only, 2 a grounded why, 3 mood and format, 4 honest failure. Each case is a request body for POST /api/quiz-shortlist, and each one that reaches Claude is a paid call. The two Letterboxd cases from Build 4 were retired when Letterboxd mode was removed.",
+  "about": "Ten quiz inputs for checking shortlist quality against the four rules: 1 real candidates only, 2 a grounded why, 3 mood and format, 4 honest failure. Each case is a request body for POST /api/quiz-shortlist, and each one that reaches Claude is a paid call. The two Letterboxd cases from Build 4 were retired when Letterboxd mode was removed.",
   "cases": [
     {
       "id": "normal-1-solo-quiz-light",
@@ -95,6 +95,25 @@
         "Every viewer has at least one pick that fits their own genres, including Ben and Lena, who named no favorites.",
         "Maya's favorite doesn't fill the list with horror.",
         "Labels match each film's genres: 'Everyone', two names, or one person's pick."
+      ]
+    },
+    {
+      "id": "normal-6-couple-no-shared-genre",
+      "category": "normal",
+      "workflow": "quiz",
+      "probes": "A couple who share no genre, so films for both must combine their tastes.",
+      "input": {
+        "people": [
+          { "name": "Jordan", "genres": [35, 10749], "avoid": [], "favorites": ["Crazy, Stupid, Love"], "era": "any" },
+          { "name": "Casey", "genres": [53, 878], "avoid": [], "favorites": ["Arrival"], "era": "modern" }
+        ],
+        "mood": "either",
+        "region": "US"
+      },
+      "expect": [
+        "Most of the 8 picks fit both of them, labeled 'Both of you', when such films exist.",
+        "Jordan and Casey each still get at least one pick of their own.",
+        "A 'Both of you' why says what each person gets, without stretching a genre or era the film lacks."
       ]
     },
     {

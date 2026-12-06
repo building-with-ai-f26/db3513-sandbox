@@ -195,6 +195,27 @@ function chooseFilmsToCheck(films, people) {
   return chosen.slice(0, MAX_CANDIDATES_CHECKED);
 }
 
+// The years every viewer's era allows, or null when two eras never overlap.
+function sharedEra(people) {
+  const ranges = people.map((person) => eraYears(person.era));
+  const fromYears = ranges.map(({ fromYear }) => fromYear).filter(Boolean);
+  const toYears = ranges.map(({ toYear }) => toYear).filter(Boolean);
+  const fromYear = fromYears.length > 0 ? Math.max(...fromYears) : undefined;
+  const toYear = toYears.length > 0 ? Math.min(...toYears) : undefined;
+  if (fromYear && toYear && fromYear > toYear) return null;
+  return { ...(fromYear ? { fromYear } : {}), ...(toYear ? { toYear } : {}) };
+}
+
+// One search for films the whole group can share: genres everyone is into, or failing that,
+// films that combine each person's first genre. Null for one viewer or eras that never overlap.
+function groupSearch(people) {
+  const era = sharedEra(people);
+  if (people.length < 2 || !era) return null;
+  const common = people[0].genreIds.filter((id) => people.every((person) => person.genreIds.includes(id)));
+  if (common.length > 0) return { genreIds: common, ...era };
+  return { allGenreIds: [...new Set(people.map((person) => person.genreIds[0]))], ...era };
+}
+
 // A film fits a viewer when it's in a genre they're into and from the era they chose.
 function fitsTaste(film, person) {
   const intoNames = genreNames(person.genreIds);
@@ -260,8 +281,16 @@ async function buildQuizCandidates({ people, region, tmdb, services = [], subgen
     });
   }
 
-  // Tonight's refinements pull in films tagged with the subgenres or featuring the chosen people,
-  // shared by every viewer.
+  // Every film this search finds fits the whole group, so it's credited to everyone and checked first.
+  const shared = groupSearch(people);
+  if (shared) {
+    for (const film of await tmdb.discoverMovies({ ...shared, avoidGenreIds, page: 1 })) {
+      for (const person of people) addToPool(film, { type: 'interest', person: person.name });
+    }
+  }
+
+  // Tonight's refinements pull in films tagged with the subgenres or featuring the chosen people.
+  // They're credited later, once their genres are known.
   const refinedIds = new Set();
   async function addRefinedFilms(filters) {
     const pages = Array.from({ length: DISCOVER_PAGES_PER_PERSON }, (_, index) => index + 1);
@@ -270,7 +299,7 @@ async function buildQuizCandidates({ people, region, tmdb, services = [], subgen
     );
     for (const film of discovered.flat()) {
       refinedIds.add(film.id);
-      for (const person of people) addToPool(film, { type: 'interest', person: person.name });
+      if (!pool.has(film.id)) pool.set(film.id, { ...film, sources: [] });
     }
   }
   const keywordIds = [...new Set(subgenres.flatMap((subgenre) => subgenre.keywords))];
@@ -312,11 +341,13 @@ async function buildQuizCandidates({ people, region, tmdb, services = [], subgen
       return;
     }
 
+    // A refined film that fits nobody's genres or era was still asked for, so it's everyone's.
+    const sources = creditEveryoneItFits(film, toCheck[index].sources, people);
     candidates.push({
       ...film,
       watchOptions,
       ...(picked.length > 0 ? { services: onServices.map((service) => service.name) } : {}),
-      sources: creditEveryoneItFits(film, toCheck[index].sources, people),
+      sources: sources.length > 0 ? sources : people.map((person) => ({ type: 'interest', person: person.name })),
     });
   });
 
