@@ -39,7 +39,6 @@ const people = document.getElementById('people');
 const quizPeople = document.getElementById('quiz-people');
 const quizHint = document.getElementById('quiz-hint');
 const modeOptions = document.getElementById('mode-options');
-const tonightHeading = document.getElementById('tonight-heading');
 const servicesField = document.getElementById('services-field');
 const toTonight = document.getElementById('to-tonight');
 const finderForm = document.getElementById('finder-form');
@@ -481,7 +480,7 @@ function saveChoices(choices) {
   writeStored(CHOICES_STORAGE_KEY, choices);
 }
 
-// Quiz mode has no services to pick, since films can be free, rented or bought.
+// Services are optional in quiz mode, since films can also be free, rented or bought.
 function updateFinder() {
   const ready = mode === 'quiz' || readChoices().services.length > 0;
   finderButton.disabled = !ready;
@@ -697,6 +696,7 @@ function quizRequest(choices) {
       name: person.name.trim(),
       favorites: person.favorites.map((title) => title.trim()).filter(Boolean),
     })),
+    services: choices.services ?? [],
     mood: choices.mood,
     region: choices.region,
     subgenres: choices.subgenres ?? [],
@@ -711,9 +711,8 @@ function setMode(nextMode) {
   modeOptions.querySelector(`[value="${mode}"]`).checked = true;
   people.hidden = isQuiz;
   quizPeople.hidden = !isQuiz;
-  servicesField.hidden = isQuiz;
-  tonightHeading.textContent = isQuiz ? "Tonight's mood" : 'Streaming platforms';
   if (isQuiz) {
+    servicesLegend.textContent = 'Your services (optional)';
     renderQuizPeople();
   } else {
     quizHint.hidden = true;
@@ -879,6 +878,11 @@ function renderPick(pick, index) {
 }
 
 function summarizeResults({ picks, candidateCount, stats }) {
+  if (mode === 'quiz' && lastChoices?.services?.length > 0) {
+    return picks.length > 0
+      ? `Chosen from ${candidateCount} films on your services that match your answers.`
+      : `Checked ${stats.checked} films and none are on your services. Add a service, or clear them to see free, rent and buy options.`;
+  }
   if (mode === 'quiz') {
     return picks.length > 0
       ? `Chosen from ${candidateCount} films that match your answers.`
