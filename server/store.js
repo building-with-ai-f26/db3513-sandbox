@@ -6,9 +6,11 @@ const DATA_DIR = process.env.DATA_DIR || path.join(__dirname, '..', 'data');
 const TMDB_CACHE_FILE = path.join(DATA_DIR, 'tmdb-cache.json');
 const ACCOUNTS_FILE = path.join(DATA_DIR, 'accounts.json');
 const SHORTLISTS_FILE = path.join(DATA_DIR, 'shortlists.json');
+const SAVED_FILMS_FILE = path.join(DATA_DIR, 'saved-films.json');
 const ACCOUNT_SETUPS_FILE = path.join(DATA_DIR, 'account-setups.json');
 // Older shortlists drop off past this, so one account can't grow without limit.
 const MAX_SAVED_SHORTLISTS = 50;
+const MAX_SAVED_FILMS = 200;
 const UNIQUE_VIOLATION = '23505';
 
 function readJson(file, fallback) {
@@ -249,7 +251,68 @@ async function deleteShortlist(userId, id) {
   return kept.length < saved.length;
 }
 
+// Films saved for later: Postgres when DATABASE_URL is set, otherwise one JSON file.
+// Saving a film that's already saved keeps the first copy, and the oldest drop off past the cap.
+function readSavedFilms() {
+  return readJson(SAVED_FILMS_FILE, []);
+}
+
+async function saveFilm({ userId, film }) {
+  const db = getPool();
+  if (db) {
+    await db.query(
+      'INSERT INTO saved_films (user_id, film_id, details) VALUES ($1, $2, $3) ON CONFLICT (user_id, film_id) DO NOTHING',
+      [userId, film.id, film],
+    );
+    await db.query(
+      `DELETE FROM saved_films WHERE user_id = $1 AND film_id NOT IN (
+        SELECT film_id FROM saved_films WHERE user_id = $1 ORDER BY saved_at DESC LIMIT $2
+      )`,
+      [userId, MAX_SAVED_FILMS],
+    );
+    return;
+  }
+  const saved = readSavedFilms();
+  if (saved.some((entry) => entry.userId === userId && entry.filmId === film.id)) return;
+  saved.push({ userId, filmId: film.id, savedAt: new Date().toISOString(), details: film });
+  const mine = saved.filter((entry) => entry.userId === userId);
+  const dropped = new Set(mine.slice(0, Math.max(0, mine.length - MAX_SAVED_FILMS)));
+  writeJson(SAVED_FILMS_FILE, saved.filter((entry) => !dropped.has(entry)));
+}
+
+// Newest first, each film with the date it was saved.
+async function listSavedFilms(userId) {
+  const db = getPool();
+  if (db) {
+    const { rows } = await db.query(
+      'SELECT saved_at, details FROM saved_films WHERE user_id = $1 ORDER BY saved_at DESC',
+      [userId],
+    );
+    return rows.map((row) => ({ ...row.details, savedAt: new Date(row.saved_at).toISOString() }));
+  }
+  return readSavedFilms()
+    .filter((entry) => entry.userId === userId)
+    .reverse()
+    .map((entry) => ({ ...entry.details, savedAt: entry.savedAt }));
+}
+
+async function deleteSavedFilm(userId, filmId) {
+  const db = getPool();
+  if (db) {
+    const { rowCount } = await db.query('DELETE FROM saved_films WHERE user_id = $1 AND film_id = $2', [userId, filmId]);
+    return rowCount > 0;
+  }
+  const saved = readSavedFilms();
+  const kept = saved.filter((entry) => !(entry.userId === userId && entry.filmId === filmId));
+  writeJson(SAVED_FILMS_FILE, kept);
+  return kept.length < saved.length;
+}
+
 module.exports = {
+  saveFilm,
+  listSavedFilms,
+  deleteSavedFilm,
+  MAX_SAVED_FILMS,
   saveShortlist,
   listShortlists,
   getShortlist,

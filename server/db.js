@@ -28,6 +28,13 @@ const SCHEMA = `
     quiz JSONB,
     updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
   );
+  CREATE TABLE IF NOT EXISTS saved_films (
+    user_id TEXT NOT NULL REFERENCES users (id) ON DELETE CASCADE,
+    film_id INTEGER NOT NULL,
+    saved_at TIMESTAMPTZ NOT NULL DEFAULT clock_timestamp(),
+    details JSONB NOT NULL,
+    PRIMARY KEY (user_id, film_id)
+  );
 `;
 
 let pool = null;
