@@ -198,6 +198,7 @@ test('a malformed save is refused', async () => {
     { ...saveBody(built), mode: 'netflix' },
     { ...saveBody(built), mood: 'sad' },
     { ...saveBody(built), viewers: [] },
+    { ...saveBody(built), viewers: ['A', 'B', 'C', 'D', 'E', 'F', 'G'] },
     { ...saveBody(built), picks: [{ ...built.picks[0], title: 42 }] },
     { ...saveBody(built), picks: [{ ...built.picks[0], posterPath: 'https://example.com/x.jpg' }] },
   ];
@@ -208,6 +209,16 @@ test('a malformed save is refused', async () => {
     assert.match((await response.json()).error, /can't be saved/);
   }
   assert.deepEqual((await (await request('/api/shortlists', { cookie })).json()).shortlists, []);
+});
+
+test('a group shortlist of up to 6 viewers can be saved', async () => {
+  const { cookie } = await signUp();
+  const built = await (await buildQuizShortlist(cookie)).json();
+  const body = { ...saveBody(built), viewers: ['A', 'B', 'C', 'D', 'E', 'F'] };
+
+  const response = await request('/api/shortlists', { method: 'POST', cookie, body });
+
+  assert.equal(response.status, 200);
 });
 
 test(`an account keeps its newest ${MAX_SAVED_SHORTLISTS} shortlists`, async () => {

@@ -78,8 +78,8 @@ test('reads one person with defaults for the optional answers', () => {
 
 test('rejects answers that are missing or out of range', () => {
   const cases = [
-    [{ people: [] }, /one or two people/],
-    [{ people: [{ name: 'A', genres: [COMEDY] }, { name: 'B', genres: [COMEDY] }, { name: 'C', genres: [COMEDY] }] }, /one or two/],
+    [{ people: [] }, /1 to 6 people/],
+    [{ people: Array.from({ length: 7 }, (_, i) => ({ name: `P${i}`, genres: [COMEDY] })) }, /1 to 6 people/],
     [{ people: [{ name: ' ', genres: [COMEDY] }] }, /name/],
     [{ people: [{ name: 'Sam', genres: [] }] }, /at least one genre/],
     [{ people: [{ name: 'Sam', genres: [12345] }] }, /from the list/],
@@ -94,7 +94,12 @@ test('rejects answers that are missing or out of range', () => {
   for (const [overrides, message] of cases) {
     assert.throws(() => readAnswers(answers(overrides)), message);
   }
-  assert.throws(() => readAnswers(undefined), /one or two people/);
+  assert.throws(() => readAnswers(undefined), /1 to 6 people/);
+});
+
+test('a group of up to 6 people can answer', () => {
+  const group = Array.from({ length: 6 }, (_, i) => ({ name: `P${i}`, genres: [COMEDY] }));
+  assert.equal(readAnswers(answers({ people: group })).people.length, 6);
 });
 
 test('turns eras into year ranges', () => {

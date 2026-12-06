@@ -2,7 +2,8 @@ const { mapWithLimit, REGIONS, SERVICES } = require('./candidates');
 const { MOODS } = require('./shortlist');
 
 const MAX_NAME_LENGTH = 40;
-const MAX_PEOPLE = 2;
+// Groups are capped so one request can't run up TMDB and Claude usage.
+const MAX_PEOPLE = 6;
 const MAX_FAVORITES = 3;
 const MAX_FAVORITE_LENGTH = 100;
 const DISCOVER_PAGES_PER_PERSON = 2;
@@ -96,7 +97,7 @@ function readPerson(answers) {
 function readAnswers(body) {
   const { people, mood, region, services = [] } = body ?? {};
   if (!Array.isArray(people) || people.length === 0 || people.length > MAX_PEOPLE) {
-    throw new Error('Answer the questions for one or two people.');
+    throw new Error(`Answer the questions for 1 to ${MAX_PEOPLE} people.`);
   }
   if (!REGIONS.includes(region)) throw new Error('Pick a region from the list.');
   if (!MOODS.some(({ id }) => id === mood)) throw new Error("Pick tonight's mood.");

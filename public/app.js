@@ -3,7 +3,7 @@ const POSTER_BASE_URL = 'https://image.tmdb.org/t/p/w342';
 const CHOICES_STORAGE_KEY = 'shortlist-choices';
 const MODE_STORAGE_KEY = 'shortlist-mode';
 const QUIZ_STORAGE_KEY = 'shortlist-quiz';
-const MAX_QUIZ_PEOPLE = 2;
+const MAX_QUIZ_PEOPLE = 6;
 const MAX_SERVICES_SHOWN = 2;
 const MAX_GENRES_SHOWN = 2;
 const UNDO_WINDOW_MS = 6000;
@@ -574,7 +574,7 @@ function renderGenreChips(name, chosen) {
 function renderQuizPerson(answers, index) {
   const section = cloneTemplate('quiz-template');
   const form = section.querySelector('form');
-  field(section, 'heading').textContent = SLOT_HEADINGS[index];
+  field(section, 'heading').textContent = index === 0 ? 'You' : `Person ${index + 1}`;
   form.elements.name.value = answers.name;
   field(section, 'genres').append(...renderGenreChips('genres', answers.genres));
   field(section, 'avoid').append(...renderGenreChips('avoid', answers.avoid));
@@ -608,6 +608,9 @@ function renderQuizPerson(answers, index) {
 
 function renderQuizInvite() {
   const section = cloneTemplate('invite-template');
+  if (quizAnswers.length > 1) {
+    section.querySelector('.more').textContent = `Add up to ${MAX_QUIZ_PEOPLE} people to blend everyone's tastes.`;
+  }
   field(section, 'add').addEventListener('click', () => {
     quizAnswers.push(blankQuizPerson());
     storeQuiz();
@@ -812,10 +815,10 @@ function viewerNames() {
     : profiles.filter(Boolean).map((profile) => profile.name);
 }
 
-// Each person prints in their own ink, and a pick for both prints in the overprint.
+// Each person prints in their own ink, and a pick for more than one prints in the overprint.
 function inkFor(label) {
   if (!label) return 'first';
-  if (label === 'Both of you') return 'both';
+  if (!label.endsWith("'s pick")) return 'both';
   return label === `${shownViewers[0]}'s pick` ? 'first' : 'second';
 }
 
