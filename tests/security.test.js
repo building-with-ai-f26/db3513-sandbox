@@ -124,11 +124,13 @@ test('a successful sign-in clears earlier misses', async () => {
   assert.equal((await postJson('/api/account/login', { email, password: 'popcorn123' })).status, 200);
 });
 
-test('an upload with too many form fields is refused', async () => {
-  const form = new FormData();
-  for (let index = 0; index < 8; index += 1) form.append(`field${index}`, 'x');
-  const response = await fetch(`${baseUrl}/api/profiles/0`, { method: 'POST', body: form });
-
-  assert.equal(response.status, 400);
-  assert.match((await response.json()).error, /Upload failed/);
+test('the old Letterboxd routes are gone, so nothing can be uploaded', async () => {
+  const routes = [
+    ['GET', '/api/profiles'],
+    ['POST', '/api/profiles/0'],
+    ['POST', '/api/shortlist'],
+  ];
+  for (const [method, route] of routes) {
+    assert.equal((await fetch(`${baseUrl}${route}`, { method })).status, 404, `${method} ${route}`);
+  }
 });

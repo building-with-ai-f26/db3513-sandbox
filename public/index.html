@@ -84,8 +84,7 @@
 
     <section data-step="you" hidden>
       <h2 class="step-heading" tabindex="-1">Who's watching?</h2>
-      <div id="people" hidden></div>
-      <div id="quiz-people" hidden></div>
+      <div id="quiz-people"></div>
       <p class="hint" id="quiz-hint" hidden>Add a name and at least one genre for everyone to continue.</p>
       <button type="button" class="primary-action" id="to-tonight" disabled>Next: choose tonight's mood</button>
     </section>
@@ -94,7 +93,7 @@
       <h2 class="step-heading" id="tonight-heading" tabindex="-1">Streaming platforms</h2>
       <form id="finder-form">
         <fieldset class="choices" id="services-field">
-          <legend id="services-legend">Your services</legend>
+          <legend>Your services (optional)</legend>
           <div class="chips" id="service-options"></div>
         </fieldset>
         <fieldset class="choices">
@@ -105,8 +104,7 @@
           Region
           <select name="region" id="region"></select>
         </label>
-        <p class="hint" id="finder-hint">Pick at least one service to continue.</p>
-        <button type="submit" class="primary-action" id="finder-button" disabled>Build my shortlist</button>
+        <button type="submit" class="primary-action">Build my shortlist</button>
       </form>
     </section>
 
@@ -199,34 +197,6 @@
     <button type="button" class="quiet" id="toast-action"></button>
   </div>
 
-  <template id="upload-template">
-    <section class="person">
-      <h3 class="card-heading" data-field="heading"></h3>
-      <form>
-        <label>
-          Name
-          <input type="text" name="name" maxlength="40" autocomplete="off" required />
-        </label>
-        <label class="dropzone" data-field="dropzone">
-          <input type="file" name="files" accept=".zip,.csv" multiple data-field="files" />
-          <span class="dropzone-title">Drop your Letterboxd export here (optional)</span>
-          <span class="dropzone-note" data-field="file-names">or click to choose the ZIP file</span>
-        </label>
-        <details class="help">
-          <summary>How do I get my Letterboxd export?</summary>
-          <p>On the Letterboxd website, open Settings, go to Data, and choose Export Your Data. You'll get a ZIP file. Upload it as it is.</p>
-        </details>
-        <label>
-          Letterboxd username (optional)
-          <input type="text" name="username" maxlength="41" autocomplete="off" spellcheck="false" />
-          <span class="field-note">Reads your recent diary from your public profile. Add the export too for your full history and watchlist.</span>
-        </label>
-        <p class="error" role="alert" data-field="error" hidden></p>
-        <button type="submit">Add</button>
-      </form>
-    </section>
-  </template>
-
   <template id="invite-template">
     <section class="person invite">
       <div>
@@ -234,43 +204,6 @@
         <p class="more">Add a second person to blend your tastes.</p>
       </div>
       <button type="button" class="secondary" data-field="add">Add a person</button>
-    </section>
-  </template>
-
-  <template id="profile-template">
-    <section class="person">
-      <div class="person-header">
-        <h3 class="card-heading" data-field="heading"></h3>
-        <button type="button" class="quiet" data-field="remove">Remove</button>
-      </div>
-      <p class="more" data-field="summary"></p>
-      <details class="help">
-        <summary>Top-rated films</summary>
-        <ol class="films" data-field="films"></ol>
-        <p class="more" data-field="more" hidden></p>
-      </details>
-      <details class="help">
-        <summary>Keep up with your diary (optional)</summary>
-        <p class="more" data-field="diary-status"></p>
-        <p class="error" role="alert" data-field="diary-error" hidden></p>
-        <form class="username-form" data-field="diary-form">
-          <label>
-            Letterboxd username
-            <input type="text" name="username" maxlength="41" autocomplete="off" spellcheck="false" required />
-          </label>
-          <button type="submit" class="secondary" data-field="diary-button">Connect</button>
-        </form>
-      </details>
-      <details class="help">
-        <summary>Netflix history (optional)</summary>
-        <p class="more" data-field="netflix-status"></p>
-        <p class="more">On Netflix, open Account, choose your profile, open Viewing activity, then Download all.</p>
-        <p class="error" role="alert" data-field="error" hidden></p>
-        <label class="file-button">
-          <span data-field="netflix-label"></span>
-          <input type="file" accept=".csv" data-field="netflix-file" />
-        </label>
-      </details>
     </section>
   </template>
 

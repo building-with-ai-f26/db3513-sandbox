@@ -20,14 +20,14 @@ The Shortlist picks five to eight movies for tonight, for one person or a blend 
 
 ## Positioning
 
-Streaming apps recommend from one profile on one service. The Shortlist works across services. It limits picks to the services you actually pay for (or shows free, subscription, rent and buy options when you pay for none) and can blend two people's tastes into one shared list, labeling whose taste each pick came from.
+Streaming apps recommend from one profile on one service. The Shortlist works across services. It can limit picks to the services you actually pay for (or show free, subscription, rent and buy options when you pay for none) and can blend up to six people's tastes into one shared list, labeling whose taste each pick came from.
 
 ## Operating Context
 
-Three ways in:
-- **Letterboxd:** upload a Letterboxd export ZIP and/or connect a public username for recent diary entries; optionally add Netflix viewing history to skip films already watched. Choose your streaming services and region.
-- **A few questions:** no uploads or subscription. Each person picks genres they're into, genres to skip, up to three films they've loved lately, and an era.
-- **Blend:** either path for a second person, combined into one list labeled "Both of you" or "<Name>'s pick".
+One way in, a few questions:
+- **Each person** picks genres they're into, genres to skip, up to three films they've loved lately, and an era. No uploads or subscription needed. (Letterboxd and Netflix history uploads were removed in December 2026.)
+- **Groups:** up to six people, combined into one list labeled "Both of you" or "Everyone", "Sam and Alex", or "<Name>'s pick".
+- **Services (optional):** pick the streaming services you have to see only films on them, and choose a region.
 
 Then choose tonight's mood (Light and easy, Intense and gripping, Surprise me) and get Today's Shortlist. Each pick can be turned down with "Not tonight", which swaps in a backup pick until backups run out. Building a shortlist takes noticeable time (a Claude call at high reasoning effort), so the wait is a real part of the experience.
 

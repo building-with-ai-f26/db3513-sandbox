@@ -256,17 +256,16 @@
     </p>
       <p><strong>The "After" workflow with this product:</strong>
       <ol>
-        <li>One-time setup (about 5 minutes): User imports their Letterboxd and streaming platform history and watchlist, then selects their streaming services to build their personal taste profile.</li>
-        <li>Solo night (under 2 minutes): User answers a 10-second mood check-in, such as light or intense? and movie or episode? The app shows their five or six picks, all on services they already have. Each comes with a trailer and a “why this pick” line. They tap one, and it opens in its streaming app.</li>
-        <li>Group watch (under 2 minutes): User taps “Blend with me.” The app combines each persons profile and shows our taste match score, then Today's Shortlist: picks available on services we both have, each labeled “yours / mine / both.” We each veto one, or use a single daily reroll, and the last title standing opens with one tap.</li>
-        <li>No setup, no subscription (under 2 minutes): Instead of uploading anything, each person answers a few questions: genres they're into right now, genres to skip, up to three films they've loved lately, and an era. The app shows eight picks for one person or a blend of two, each with a “why this pick” line and where to watch it: free with ads first, then subscription, rent or buy.</li>
+        <li>Solo night (under 2 minutes): User answers a few questions: genres they're into right now, genres to skip, up to three films they've loved lately, and an era. They choose tonight's mood and, optionally, the streaming services they have. The app shows eight picks, each with a “why this pick” line and where to watch it: only on their services if they picked any, otherwise free with ads first, then subscription, rent or buy.</li>
+        <li>Group watch (under 2 minutes): Up to six people each answer the same questions. The picks favor films everyone is likely to enjoy, and each is labeled by whose taste it fits: “Everyone”, “Sam and Alex” or “Jo's pick”.</li>
+        <li>No uploads, no setup: Importing Letterboxd and streaming watch history was removed in December 2026, so everyone starts the same quick way.</li>
       </ol>
     </p>
 
       <h3>2. Scope & Explicit Non-Goals</h3>
       <ul>
-        <li><strong>In Scope (Core Workflow):</strong> Users answer a quick mood check-in and the app shows a shortlist of movie recommendations. Blend will also be available where a shared session will blend multiple profile tastes and provide a shared shortlist. Each pick has a “why this pick” line and a “yours / mine / both” label. People without Letterboxd or a streaming subscription can answer a few questions instead, and their picks show every way to watch, including free services.</li>
-        <li><strong>Out of Scope #1:</strong> Linking streaming accounts automatically. Netflix, Hulu, and Max don't offer public APIs for watch history, so users upload export files instead of logging in.</li>
+        <li><strong>In Scope (Core Workflow):</strong> One to six people answer a few quick questions and choose tonight's mood, and the app shows a shortlist of movie recommendations. Each pick has a “why this pick” line, a label for whose taste it fits, and where to watch it. People can limit picks to the streaming services they have, or leave that empty to see every way to watch, including free services.</li>
+        <li><strong>Out of Scope #1:</strong> Importing watch history. Netflix, Hulu, and Max don't offer public APIs for it, and the Letterboxd and Netflix export uploads were removed in December 2026 to keep one simple way in.</li>
         <li><strong>Out of Scope #2:</strong> TV Shows recommendations will not be included</li>
         <li><strong>Out of Scope #3:</strong> Feedback: Users can veto picks or reroll once, and they record “loved it / not for me / not tonight” feedback that shapes the next shared shortlist.</li>
       </ul>
@@ -275,9 +274,9 @@
       <p><strong>Riskiest Assumption:</strong> Users will trust a shortlist of movies enough to pick one and press play, instead of going back to scrolling. If the recommendations feel random the user will go back to scrolling on streaming platforms, resulting in the app further extending the search process.</p>
       <p><strong>Simple Architecture:</strong>
         <ol>
-          <li>User Input: Letterboxd export files (CSV), streaming services watch history, the streaming services we share, and tonight's mood. Or, with no uploads: each person's answers to a few questions (genres into, genres to skip, films loved lately, era) and tonight's mood</li>
-          <li>Your App: App that reads the CSV files, identifies each person's highly rated films and watchlist, builds taste profile for the user, builds movie shortlist using taste profile data + current preferences (TMDB data will narrow down list to only include movies that are available on platforms the user is subscribed to). For question answers, finds well-reviewed films in each person's genres and era plus films like the ones they named, and keeps any film that can be watched in their region, free, by subscription, or to rent or buy</li>
-          <li>AI Model / Tool: TMDB API (movie details and where-to-watch data), Claude model to blend both taste profiles with tonight's mood, ranks the candidates, and writes a “why this pick” line</li>
+          <li>User Input: each person's answers to a few questions (genres into, genres to skip, films loved lately, era), the streaming services they have (optional), and tonight's mood</li>
+          <li>Your App: Finds well-reviewed films in each person's genres and era plus films like the ones they named, and keeps films that can be watched in their region: only on the picked services if there are any, otherwise free, by subscription, or to rent or buy</li>
+          <li>AI Model / Tool: TMDB API (movie details and where-to-watch data), Claude model to blend everyone's answers with tonight's mood, ranks the candidates, and writes a “why this pick” line</li>
           <li>Output: Today's Shortlist: Movie cards with posters, the “why” line, trailer, etc.</li>
         </ol>
       

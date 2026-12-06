@@ -1,4 +1,4 @@
-// Runs evals/test-set.json through the same steps as the two shortlist endpoints.
+// Runs evals/test-set.json through the same steps as the quiz shortlist endpoint.
 // Usage: node --env-file=.env evals/run.js <label>   (each case that reaches Claude is a paid call)
 const path = require('path');
 const fs = require('fs');
@@ -8,12 +8,10 @@ const req = (p) => require(path.join(repo, p));
 const Anthropic = require(path.join(repo, 'node_modules/@anthropic-ai/sdk'));
 const { cases } = req('evals/test-set.json');
 const { createTmdbClient } = req('server/tmdb');
-const { buildCandidates } = req('server/candidates');
 const { buildShortlist, QUIZ_PICKS, QUIZ_EFFORT } = req('server/shortlist');
 const { readAnswers, describeViewer, buildQuizCandidates } = req('server/quiz');
 const { readSubgenres, filterBySubgenres } = req('server/subgenres');
 const { readFilmPeople, filterByFilmPeople } = req('server/film-people');
-const { buildProfile } = req('server/letterboxd');
 
 const label = process.argv[2] || 'run';
 const outDir = path.join(__dirname, 'results', label);
@@ -54,27 +52,16 @@ async function runCase(c) {
   try {
     const subgenres = readSubgenres(c.input.subgenres);
     const filmPeople = readFilmPeople(c.input.withPeople);
-    let built;
-    let people;
-    let extra = {};
-    if (c.workflow === 'quiz') {
-      const answers = readAnswers(c.input);
-      built = await buildQuizCandidates({ ...answers, tmdb, subgenres, filmPeople });
-      people = answers.people.map(describeViewer);
-      extra = { maxPicks: QUIZ_PICKS, effort: QUIZ_EFFORT, mood: answers.mood };
-    } else {
-      const uploads = Object.entries(c.upload.files).map(([n, t]) => ({ originalname: n, buffer: Buffer.from(t) }));
-      const profile = buildProfile(c.upload.name, uploads);
-      result.profile = { topRated: profile.topRated, watchlist: profile.watchlist };
-      built = await buildCandidates({ profiles: [profile], serviceIds: c.input.services, region: c.input.region, tmdb, filmPeople });
-      people = [profile];
-      extra = { mood: c.input.mood };
-    }
+    const answers = readAnswers(c.input);
+    const built = await buildQuizCandidates({ ...answers, tmdb, subgenres, filmPeople });
+    const people = answers.people.map(describeViewer);
     const { candidates, relaxed } = filterBySubgenres(filterByFilmPeople(built.candidates, filmPeople), subgenres);
     result.candidateCount = candidates.length;
     result.relaxed = relaxed;
     result.stats = built.stats;
-    const { picks, backups } = await buildShortlist({ candidates, people, subgenres, filmPeople, model, claude, ...extra });
+    const { picks, backups } = await buildShortlist({
+      candidates, people, subgenres, filmPeople, model, claude, mood: answers.mood, maxPicks: QUIZ_PICKS, effort: QUIZ_EFFORT,
+    });
     result.picks = picks.map(slim);
     result.backups = backups.map(slim);
   } catch (error) {

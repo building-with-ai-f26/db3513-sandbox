@@ -1,17 +1,10 @@
 const crypto = require('crypto');
 const path = require('path');
 const express = require('express');
-const multer = require('multer');
 const Anthropic = require('@anthropic-ai/sdk');
-const { buildProfile, mergeDiary, summarizeProfile } = require('./letterboxd');
-const { normalizeUsername, fetchDiary } = require('./letterboxd-rss');
-const { parseNetflixHistory } = require('./netflix');
 const {
-  loadProfiles,
-  saveProfiles,
   loadAccountSetup,
   saveAccountSetup,
-  deleteExpiredSessions,
   deleteExpiredAccountSessions,
   saveShortlist,
   listShortlists,
@@ -24,16 +17,22 @@ const { readSavedShortlist, readShortlistName } = require('./saved-shortlists');
 const { SUBGENRES, readSubgenres, filterBySubgenres, listSubgenres } = require('./subgenres');
 const { readFilmPeople, filterByFilmPeople } = require('./film-people');
 const { ensureSchema, closePool } = require('./db');
-const { withSession, SESSION_LIFETIME_MS } = require('./sessions');
 const { createTmdbClient } = require('./tmdb');
-const { buildCandidates, SERVICES, REGIONS } = require('./candidates');
 const { buildShortlist, MOODS, QUIZ_PICKS, QUIZ_EFFORT } = require('./shortlist');
-const { readAnswers, readStoredQuiz, describeViewer, buildQuizCandidates, GENRES, ERAS } = require('./quiz');
+const {
+  readAnswers,
+  readStoredQuiz,
+  describeViewer,
+  buildQuizCandidates,
+  GENRES,
+  ERAS,
+  SERVICES,
+  REGIONS,
+} = require('./quiz');
 const { createPostHogLogger } = require('./posthog-logs');
 const { limitRequests, limitPerVisitor } = require('./rate-limits');
 
 const PORT = process.env.PORT || 3000;
-const MAX_NAME_LENGTH = 40;
 const IS_PUBLIC = process.env.PUBLIC_DEPLOY === 'true';
 const ONE_MINUTE_MS = 60 * 1000;
 const ONE_HOUR_MS = 60 * ONE_MINUTE_MS;
@@ -97,13 +96,6 @@ app.use('/api', (req, res, next) => {
 app.locals.createTmdb = () => createTmdbClient(process.env.TMDB_API_TOKEN);
 app.locals.createClaude = () => new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
 
-// Uploads are held in memory just long enough to read them.
-const upload = multer({
-  storage: multer.memoryStorage(),
-  // The forms only send a name and a username, so anything more is refused.
-  limits: { fileSize: 5 * 1024 * 1024, files: 10, fields: 5, fieldSize: 1024 },
-});
-
 // Everything in public/ is sent to the browser, so secrets must never go there.
 app.use(express.static(path.join(__dirname, '..', 'public')));
 
@@ -128,16 +120,8 @@ app.get('/api/health', (req, res) => {
   });
 });
 
-if (IS_PUBLIC) app.use(['/api/profiles', '/api/shortlist', '/api/setup'], withSession);
-app.use(['/api/profiles', '/api/shortlist', '/api/setup'], readAccount);
+app.use('/api/setup', readAccount);
 
-// Signed in, the setup belongs to the account; signed out, to this browser.
-function profileOwner(req) {
-  return req.user ? { userId: req.user.id } : { sessionId: req.sessionId };
-}
-
-
-const limitUploads = [limitRequests(60, ONE_MINUTE_MS), limitPerVisitor(20, ONE_MINUTE_MS)];
 const limitSearches = limitRequests(20, ONE_MINUTE_MS);
 // Every shortlist is a paid Claude call, so this caps what the public site can spend.
 // Each visitor also gets a share of it, so one person can't use up the day for everyone.
@@ -258,17 +242,6 @@ function missingKeysError() {
   return null;
 }
 
-function summarizeAll(profiles) {
-  return profiles.map((profile) => (profile ? summarizeProfile(profile) : null));
-}
-
-function parseSlot(req, res) {
-  const slot = Number(req.params.slot);
-  if (slot === 0 || slot === 1) return slot;
-  res.status(404).json({ error: 'Unknown person.' });
-  return null;
-}
-
 // Quiz answers live in the browser when signed out; signed in, they're kept with the account.
 app.get('/api/setup/quiz', requireAccount, async (req, res) => {
   res.json({ quiz: (await loadAccountSetup(req.user.id))?.quiz ?? null });
@@ -287,7 +260,7 @@ app.put('/api/setup/quiz', requireAccount, express.json(), async (req, res) => {
 });
 
 function isEmptySetup(setup) {
-  return !setup || (!setup.profiles.some(Boolean) && !setup.quiz);
+  return !setup?.quiz;
 }
 
 // Right after signing in: an account with no setup yet takes this browser's.
@@ -301,153 +274,14 @@ app.post('/api/setup/adopt', requireAccount, express.json(), async (req, res) =>
   try {
     if (req.body?.quiz) quiz = readStoredQuiz(req.body.quiz);
   } catch (error) {
-    // Unusable answers are left behind rather than blocking the profiles from moving.
+    // Unusable answers are left behind, the same as having none.
   }
-  const profiles = await loadProfiles({ sessionId: req.sessionId });
-  if (!profiles.some(Boolean) && !quiz) {
+  if (!quiz) {
     res.json({ adopted: false });
     return;
   }
-  await saveAccountSetup(req.user.id, { profiles, quiz });
+  await saveAccountSetup(req.user.id, { quiz });
   res.json({ adopted: true });
-});
-
-app.get('/api/profiles', async (req, res) => {
-  res.json({ profiles: summarizeAll(await loadProfiles(profileOwner(req))) });
-});
-
-app.post('/api/profiles/:slot', limitUploads, upload.array('files'), async (req, res) => {
-  const slot = parseSlot(req, res);
-  if (slot === null) return;
-
-  const name = (req.body.name || '').trim();
-  if (!name || name.length > MAX_NAME_LENGTH) {
-    res.status(400).json({ error: `Enter a name of 1 to ${MAX_NAME_LENGTH} characters.` });
-    return;
-  }
-  const hasFiles = Boolean(req.files?.length);
-  const usernameInput = (req.body.username || '').trim();
-  if (!hasFiles && !usernameInput) {
-    res.status(400).json({ error: 'Add your Letterboxd export, your Letterboxd username, or both.' });
-    return;
-  }
-
-  // Without an export, the profile starts empty and comes only from the diary feed.
-  let profile = { name, ratings: [], watched: [], watchlist: [], topRated: [] };
-  if (hasFiles) {
-    try {
-      profile = buildProfile(name, req.files);
-    } catch (error) {
-      res.status(400).json({ error: `Couldn't read that export. ${error.message}` });
-      return;
-    }
-  }
-
-  // The username can also be added later from the profile card.
-  if (usernameInput) {
-    try {
-      const username = normalizeUsername(usernameInput);
-      profile = {
-        ...mergeDiary(profile, await fetchDiary(username)),
-        letterboxdUsername: username,
-        diarySyncedAt: new Date().toISOString(),
-      };
-    } catch (error) {
-      res.status(400).json({ error: error.message });
-      return;
-    }
-  }
-
-  // With no export there's no watchlist, so picks rely on rated films from the diary.
-  if (!hasFiles && profile.ratings.length === 0) {
-    res.status(400).json({
-      error: 'No rated films found. Rate a few films in your Letterboxd diary, or add your export.',
-    });
-    return;
-  }
-
-  const profiles = await loadProfiles(profileOwner(req));
-  profiles[slot] = profile;
-  await saveProfiles(profiles, profileOwner(req));
-  res.json({ profiles: summarizeAll(profiles) });
-});
-
-app.post('/api/profiles/:slot/netflix', limitUploads, upload.single('file'), async (req, res) => {
-  const slot = parseSlot(req, res);
-  if (slot === null) return;
-
-  const profiles = await loadProfiles(profileOwner(req));
-  if (!profiles[slot]) {
-    res.status(404).json({ error: 'Add this person first.' });
-    return;
-  }
-  if (!req.file) {
-    res.status(400).json({ error: 'Choose your NetflixViewingHistory.csv file first.' });
-    return;
-  }
-
-  try {
-    profiles[slot].netflixTitles = parseNetflixHistory(req.file.buffer.toString('utf8'));
-  } catch (error) {
-    res.status(400).json({ error: `Couldn't read that file. ${error.message}` });
-    return;
-  }
-
-  await saveProfiles(profiles, profileOwner(req));
-  res.json({ profiles: summarizeAll(profiles) });
-});
-
-// Links a Letterboxd username so recent diary entries are added without a new export.
-app.post('/api/profiles/:slot/letterboxd', limitUploads, express.json(), async (req, res) => {
-  const slot = parseSlot(req, res);
-  if (slot === null) return;
-
-  const profiles = await loadProfiles(profileOwner(req));
-  if (!profiles[slot]) {
-    res.status(404).json({ error: 'Add this person first.' });
-    return;
-  }
-
-  let username;
-  let diary;
-  try {
-    username = normalizeUsername(req.body?.username);
-    diary = await fetchDiary(username);
-  } catch (error) {
-    res.status(400).json({ error: error.message });
-    return;
-  }
-
-  profiles[slot] = {
-    ...mergeDiary(profiles[slot], diary),
-    letterboxdUsername: username,
-    diarySyncedAt: new Date().toISOString(),
-  };
-  await saveProfiles(profiles, profileOwner(req));
-  res.json({ profiles: summarizeAll(profiles) });
-});
-
-// A feed that can't be reached leaves the profile as it was, so the shortlist still runs.
-async function refreshDiaries(profiles) {
-  return Promise.all(profiles.map(async (profile) => {
-    if (!profile?.letterboxdUsername) return profile;
-    try {
-      const diary = await fetchDiary(profile.letterboxdUsername);
-      return { ...mergeDiary(profile, diary), diarySyncedAt: new Date().toISOString() };
-    } catch (error) {
-      return profile;
-    }
-  }));
-}
-
-app.delete('/api/profiles/:slot', async (req, res) => {
-  const slot = parseSlot(req, res);
-  if (slot === null) return;
-
-  const profiles = await loadProfiles(profileOwner(req));
-  profiles[slot] = null;
-  await saveProfiles(profiles, profileOwner(req));
-  res.json({ profiles: summarizeAll(profiles) });
 });
 
 app.get('/api/options', (req, res) => {
@@ -459,96 +293,6 @@ app.get('/api/options', (req, res) => {
     eras: ERAS,
     subgenres: listSubgenres(),
   });
-});
-
-app.post('/api/shortlist', limitSearches, limitDailyShortlists, express.json(), async (req, res) => {
-  const { services: serviceIds, region, mood } = req.body ?? {};
-  let profiles = await loadProfiles(profileOwner(req));
-
-  if (!profiles.some(Boolean)) {
-    res.status(400).json({ error: 'Add a person first.' });
-    return;
-  }
-  if (!Array.isArray(serviceIds) || !SERVICES.some(({ id }) => serviceIds.includes(id))) {
-    res.status(400).json({ error: 'Pick at least one streaming service.' });
-    return;
-  }
-  if (!REGIONS.includes(region)) {
-    res.status(400).json({ error: 'Pick a region from the list.' });
-    return;
-  }
-  if (!MOODS.some(({ id }) => id === mood)) {
-    res.status(400).json({ error: "Pick tonight's mood." });
-    return;
-  }
-  let subgenres;
-  let filmPeople;
-  try {
-    subgenres = readSubgenres(req.body?.subgenres);
-    filmPeople = readFilmPeople(req.body?.withPeople);
-  } catch (error) {
-    res.status(400).json({ error: error.message });
-    return;
-  }
-  if (!process.env.TMDB_API_TOKEN) {
-    res.status(503).json({ error: 'TMDB_API_TOKEN is not set in .env yet.' });
-    return;
-  }
-  if (!process.env.ANTHROPIC_API_KEY || !process.env.ANTHROPIC_MODEL) {
-    res.status(503).json({ error: 'ANTHROPIC_API_KEY and ANTHROPIC_MODEL must be set in .env.' });
-    return;
-  }
-
-  profiles = await refreshDiaries(profiles);
-  await saveProfiles(profiles, profileOwner(req));
-
-  const tmdb = app.locals.createTmdb();
-  try {
-    const built = await buildCandidates({ profiles, serviceIds, region, tmdb, filmPeople });
-    const { candidates, relaxed } = refineCandidates(built.candidates, { filmPeople, subgenres });
-    const { stats } = built;
-    const { picks, backups } = await buildShortlist({
-      candidates,
-      people: profiles.filter(Boolean),
-      mood,
-      subgenres,
-      filmPeople,
-      model: process.env.ANTHROPIC_MODEL,
-      claude: app.locals.createClaude(),
-    });
-    emitPostHogLog({
-      severityText: 'INFO',
-      body: 'shortlist generation completed',
-      attributes: {
-        event: 'shortlist_generation_completed',
-        workflow: 'profile',
-        candidate_count: candidates.length,
-        pick_count: picks.length,
-      },
-    });
-    res.json({
-      picks,
-      backups,
-      candidateCount: candidates.length,
-      stats,
-      subgenres: subgenres.map((subgenre) => subgenre.id),
-      subgenresRelaxed: relaxed,
-      withPeople: filmPeople,
-    });
-  } catch (error) {
-    emitPostHogLog({
-      severityText: 'ERROR',
-      body: 'shortlist generation failed',
-      attributes: {
-        event: 'shortlist_generation_failed',
-        workflow: 'profile',
-        error_type: error.constructor?.name || 'Error',
-      },
-    });
-    res.status(502).json({ error: error.message });
-  } finally {
-    tmdb.saveCache();
-  }
 });
 
 // No uploads and nothing saved: the answers arrive with the request and are gone after it.
@@ -621,15 +365,6 @@ app.post('/api/quiz-shortlist', limitSearches, limitDailyShortlists, express.jso
   }
 });
 
-// Turns upload problems, such as an oversized file, into a readable message.
-app.use((error, req, res, next) => {
-  if (error instanceof multer.MulterError) {
-    res.status(400).json({ error: `Upload failed: ${error.message}` });
-    return;
-  }
-  next(error);
-});
-
 // 127.0.0.1 means only this laptop can reach the app. The public host needs 0.0.0.0.
 async function start() {
   // Creates the account tables on first run; a no-op without DATABASE_URL.
@@ -655,10 +390,6 @@ async function start() {
   process.once('SIGINT', shutdown);
   process.once('SIGTERM', shutdown);
 
-  if (IS_PUBLIC) {
-    deleteExpiredSessions(SESSION_LIFETIME_MS);
-    setInterval(() => deleteExpiredSessions(SESSION_LIFETIME_MS), ONE_HOUR_MS);
-  }
   setInterval(() => deleteExpiredAccountSessions().catch(() => {}), ONE_HOUR_MS);
 }
 

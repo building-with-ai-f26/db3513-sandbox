@@ -14,7 +14,6 @@ delete process.env.DATABASE_URL;
 
 const app = require('../server/index');
 const { readFilmPeople, filterByFilmPeople } = require('../server/film-people');
-const { buildCandidates } = require('../server/candidates');
 
 const PUGH = { id: 1373737, name: 'Florence Pugh' };
 const GERWIG = { id: 45400, name: 'Greta Gerwig' };
@@ -89,18 +88,6 @@ function fakeTmdb({ byGenre = {}, byPerson = {}, creditsOf = {} } = {}) {
     saveCache() {},
   };
 }
-
-test("Letterboxd mode looks for the person's films on the chosen services in the region", async () => {
-  const tmdb = fakeTmdb({ byPerson: { [PUGH.id]: [20, 21] }, creditsOf: { 20: [PUGH.id], 21: [PUGH.id] } });
-  const profile = { name: 'Sam', ratings: [], watched: [], watchlist: [], topRated: [] };
-
-  const { candidates } = await buildCandidates({ profiles: [profile, null], serviceIds: ['netflix'], region: 'US', tmdb, filmPeople: [PUGH] });
-
-  const call = tmdb.calls.discover.find((params) => params.personIds);
-  assert.deepEqual(call, { personIds: [PUGH.id], providerIds: [8], region: 'US' });
-  assert.deepEqual(candidates.map(({ id }) => id).sort(), [20, 21]);
-  assert.equal(candidates[0].sources[0].because, 'Florence Pugh');
-});
 
 let server;
 let baseUrl;

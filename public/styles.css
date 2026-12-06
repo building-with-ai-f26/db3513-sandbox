@@ -355,36 +355,6 @@ button.quiet:hover:not(:disabled) { background: none; color: var(--ink); }
   margin-top: 20px;
 }
 
-.file-button {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  margin: 12px 0 0;
-  padding: 10px 20px;
-  border: 1.5px solid var(--ink);
-  border-radius: 2px;
-  font-size: 0.9375rem;
-  font-weight: 650;
-  cursor: pointer;
-}
-
-.file-button:hover { background: var(--ink); color: var(--paper); }
-
-.file-button:focus-within { outline: 2px solid var(--ink); outline-offset: 2px; }
-
-/* Hidden visually, but still reachable by keyboard. */
-.file-button input {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  min-height: 0;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  opacity: 0;
-}
-
 /* Chips and option rows */
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 
@@ -445,61 +415,6 @@ button.quiet:hover:not(:disabled) { background: none; color: var(--ink); }
 
 .chip input:focus-visible + span,
 .mood input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: 2px; }
-
-/* Letterboxd upload */
-.dropzone {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
-  margin-bottom: 20px;
-  padding: 28px 16px;
-  background: var(--panel);
-  border: 1.5px dashed var(--muted);
-  border-radius: 2px;
-  text-align: center;
-  cursor: pointer;
-  transition: border-color 150ms ease-out, background-color 150ms ease-out;
-}
-
-.dropzone:hover,
-.dropzone.is-dragging,
-.dropzone.has-files { border-color: var(--ink); border-style: solid; }
-
-.dropzone:focus-within { outline: 2px solid var(--ink); outline-offset: 2px; }
-
-/* Stretched over the zone, so clicks open the picker and a required file can still be flagged. */
-.dropzone input {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  min-height: 0;
-  margin: 0;
-  padding: 0;
-  opacity: 0;
-  cursor: pointer;
-}
-
-.dropzone-title { font-size: 1rem; font-weight: 700; }
-
-.dropzone-note {
-  color: var(--muted);
-  font-size: 0.875rem;
-  font-weight: 400;
-  overflow-wrap: anywhere;
-}
-
-.username-form {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  gap: 8px;
-  margin-top: 12px;
-}
-
-.username-form label { flex: 1 1 200px; margin: 0; }
 
 /* Disclosure */
 .help {
@@ -564,41 +479,6 @@ button.quiet:hover:not(:disabled) { background: none; color: var(--ink); }
   margin: 2px 0 0;
   color: var(--muted);
   font-size: 0.8125rem;
-}
-
-.counts {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-  margin: 12px 0 0;
-}
-
-.counts dt { color: var(--muted); font-size: 0.8125rem; }
-
-.counts dd {
-  margin: 0;
-  font-size: 1.5rem;
-  font-weight: 800;
-  font-variant-numeric: tabular-nums;
-}
-
-.films { margin: 0 0 12px; padding: 0; list-style: none; }
-
-.films li {
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 10px 0;
-  border-top: 1px solid var(--rule);
-  font-size: 0.9375rem;
-}
-
-.films li:first-child { border-top: none; }
-
-.rating {
-  flex-shrink: 0;
-  color: var(--muted);
-  font-variant-numeric: tabular-nums;
 }
 
 /* Shortlist: a numbered program */
