@@ -94,4 +94,14 @@ function readSavedShortlist(body, moodIds, subgenreIds = []) {
   }
 }
 
-module.exports = { readSavedShortlist, readShortlistName };
+// A film saved for later keeps the same fields as a saved pick, minus whose pick it was that night.
+function readSavedFilm(film) {
+  try {
+    const { label, ...kept } = readPick(film);
+    return kept;
+  } catch (error) {
+    throw new Error("That film can't be saved.");
+  }
+}
+
+module.exports = { readSavedShortlist, readShortlistName, readSavedFilm };

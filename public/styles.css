@@ -687,6 +687,9 @@ button.veto {
 
 button.veto:hover:not(:disabled) { background: var(--ink); color: var(--paper); }
 
+/* Saved for later stays inked in, so the saved state reads at a glance. */
+button.later[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+
 /* The one authored moment: a swapped-in pick prints into place. */
 .pick.is-new { animation: print-in 360ms cubic-bezier(0.16, 1, 0.3, 1) both; }
 
@@ -921,6 +924,17 @@ button.saved-open:hover .saved-name { text-decoration: underline; text-underline
   flex: none;
   gap: 16px;
   margin-top: 8px;
+}
+
+/* Saved for later: the same ruled rows, a film per row. */
+.later-heading { margin-top: 48px; }
+
+.later-film {
+  display: grid;
+  flex: 1;
+  gap: 4px;
+  min-width: 0;
+  padding: 16px 0 18px;
 }
 
 /* Renaming swaps the row's text for a field in place. */

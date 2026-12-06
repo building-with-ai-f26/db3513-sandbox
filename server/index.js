@@ -11,9 +11,12 @@ const {
   getShortlist,
   renameShortlist,
   deleteShortlist,
+  saveFilm,
+  listSavedFilms,
+  deleteSavedFilm,
 } = require('./store');
 const { createAccountRouter, readAccount } = require('./accounts');
-const { readSavedShortlist, readShortlistName } = require('./saved-shortlists');
+const { readSavedShortlist, readShortlistName, readSavedFilm } = require('./saved-shortlists');
 const { SUBGENRES, readSubgenres, filterBySubgenres, listSubgenres } = require('./subgenres');
 const { readFilmPeople, filterByFilmPeople } = require('./film-people');
 const { ensureSchema, closePool } = require('./db');
@@ -160,7 +163,7 @@ function refineCandidates(candidates, { filmPeople, subgenres }) {
 }
 
 app.use('/api/account', createAccountRouter({ secureCookies: IS_PUBLIC, limitAttempts: limitAccountAttempts }));
-app.use('/api/shortlists', readAccount);
+app.use(['/api/shortlists', '/api/saved-films'], readAccount);
 
 function requireAccount(req, res, next) {
   if (req.user) {
@@ -229,6 +232,33 @@ app.patch('/api/shortlists/:id', requireAccount, express.json(), async (req, res
 app.delete('/api/shortlists/:id', requireAccount, async (req, res) => {
   if (!(await deleteShortlist(req.user.id, req.params.id))) {
     res.status(404).json({ error: "That shortlist isn't saved to your account." });
+    return;
+  }
+  res.json({ deleted: true });
+});
+
+// Films saved for later, one at a time from a pick card.
+app.get('/api/saved-films', requireAccount, async (req, res) => {
+  res.json({ films: await listSavedFilms(req.user.id) });
+});
+
+app.put('/api/saved-films/:id', requireAccount, express.json({ limit: '20kb' }), async (req, res) => {
+  let film;
+  try {
+    film = readSavedFilm(req.body);
+    if (String(film.id) !== req.params.id) throw new Error("That film can't be saved.");
+  } catch (error) {
+    res.status(400).json({ error: error.message });
+    return;
+  }
+  await saveFilm({ userId: req.user.id, film });
+  res.json({ saved: true });
+});
+
+app.delete('/api/saved-films/:id', requireAccount, async (req, res) => {
+  const filmId = Number(req.params.id);
+  if (!Number.isInteger(filmId) || !(await deleteSavedFilm(req.user.id, filmId))) {
+    res.status(404).json({ error: "That film isn't saved to your account." });
     return;
   }
   res.json({ deleted: true });

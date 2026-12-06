@@ -61,6 +61,8 @@ const backToSaved = document.getElementById('back-to-saved');
 const historySummary = document.getElementById('history-summary');
 const savedList = document.getElementById('saved-list');
 const historyStart = document.getElementById('history-start');
+const laterSummary = document.getElementById('later-summary');
+const laterList = document.getElementById('later-list');
 const saveButton = document.getElementById('save-shortlist');
 const nameForm = document.getElementById('name-form');
 const refine = document.getElementById('refine');
@@ -88,6 +90,9 @@ let pendingDelete = null;
 // The shortlist on screen, kept so it can be saved if the person chooses to.
 let currentResult = null;
 let saveAfterSignIn = false;
+// Films saved for later on this account, so every card can show whether it's saved.
+let savedFilmIds = new Set();
+let filmToSaveAfterSignIn = null;
 let quizSaveTimer = null;
 let toastTimer = null;
 let loadingTimer = null;
@@ -565,6 +570,12 @@ function renderPick(pick, index) {
     field(item, 'poster-fallback').hidden = false;
   }
 
+  const later = field(item, 'later');
+  later.dataset.filmId = pick.id;
+  later.setAttribute('aria-label', `Save ${pick.title} for later`);
+  setLaterButton(later, savedFilmIds.has(pick.id));
+  later.addEventListener('click', () => toggleLater(pick));
+
   // A turned-down film makes way for the next backup, until the backups run out.
   field(item, 'veto').addEventListener('click', () => {
     const replacement = backupPicks.shift();
@@ -965,6 +976,90 @@ function startRename(saved, item) {
   };
 }
 
+// Save for later
+function setLaterButton(button, saved) {
+  button.textContent = saved ? 'Saved' : 'Save for later';
+  button.setAttribute('aria-pressed', String(saved));
+}
+
+function refreshLaterButtons() {
+  for (const button of resultsList.querySelectorAll('[data-field="later"]')) {
+    setLaterButton(button, savedFilmIds.has(Number(button.dataset.filmId)));
+  }
+}
+
+async function loadSavedFilmIds() {
+  savedFilmIds = account ? new Set((await api('/api/saved-films')).films.map(({ id }) => id)) : new Set();
+  refreshLaterButtons();
+}
+
+// Only the fields a card shows are sent, the same ones a saved shortlist keeps.
+function laterBody({ id, title, year, why, overview, posterPath, runtime, genres, services, watchOptions }) {
+  return JSON.stringify({ id, title, year, why, overview, posterPath, runtime, genres, services, watchOptions });
+}
+
+async function toggleLater(pick) {
+  if (!account) {
+    filmToSaveAfterSignIn = pick;
+    openAccountDialog();
+    return;
+  }
+  try {
+    if (savedFilmIds.has(pick.id)) {
+      await api(`/api/saved-films/${pick.id}`, { method: 'DELETE' });
+      savedFilmIds.delete(pick.id);
+      captureEvent('film_removed_from_later', { film_id: pick.id });
+      showToast(`Removed ${pick.title} from Saved for later.`);
+    } else {
+      await api(`/api/saved-films/${pick.id}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: laterBody(pick),
+      });
+      savedFilmIds.add(pick.id);
+      captureEvent('film_saved_for_later', { film_id: pick.id });
+      showToast(`Saved ${pick.title} for later.`, { label: 'View', run: openHistory });
+    }
+    refreshLaterButtons();
+  } catch (error) {
+    showToast(error.message);
+  }
+}
+
+function renderLater(film) {
+  const item = cloneTemplate('later-template');
+  const savedOn = new Date(film.savedAt).toLocaleDateString(undefined, { day: 'numeric', month: 'short' });
+  field(item, 'title').textContent = film.year ? `${film.title} (${film.year})` : film.title;
+  field(item, 'meta').textContent = [whereToWatch(film), `Saved ${savedOn}`].filter(Boolean).join('\u00a0· ');
+  field(item, 'why').textContent = film.why;
+  field(item, 'remove').setAttribute('aria-label', `Remove ${film.title}`);
+  field(item, 'remove').addEventListener('click', () => removeLater(film, item));
+  return item;
+}
+
+function summarizeLater() {
+  const count = [...laterList.children].filter((item) => !item.hidden).length;
+  laterSummary.textContent = count === 0
+    ? 'Films you save from a shortlist with Save for later appear here, newest first.'
+    : `${count} saved ${count === 1 ? 'film' : 'films'}, newest first.`;
+}
+
+async function removeLater(film, item) {
+  await finishDelete();
+  item.hidden = true;
+  savedFilmIds.delete(film.id);
+  summarizeLater();
+  pendingDelete = {
+    url: `/api/saved-films/${film.id}`,
+    item,
+    event: 'film_removed_from_later',
+    summarize: summarizeLater,
+    restore: () => savedFilmIds.add(film.id),
+    timer: setTimeout(finishDelete, UNDO_WINDOW_MS),
+  };
+  showToast(`Removed ${film.title}.`, { label: 'Undo', run: undoDelete });
+}
+
 function summarizeSaved() {
   const count = [...savedList.children].filter((item) => !item.hidden).length;
   historyStart.hidden = count > 0;
@@ -978,47 +1073,60 @@ async function openHistory() {
   goToStep('history');
   historySummary.textContent = 'Loading your shortlists…';
   savedList.replaceChildren();
+  laterSummary.textContent = '';
+  laterList.replaceChildren();
   try {
-    const { shortlists } = await api('/api/shortlists');
+    const [{ shortlists }, { films }] = await Promise.all([api('/api/shortlists'), api('/api/saved-films')]);
     savedList.replaceChildren(...shortlists.map(renderSaved));
     summarizeSaved();
+    savedFilmIds = new Set(films.map(({ id }) => id));
+    laterList.replaceChildren(...films.map(renderLater));
+    summarizeLater();
   } catch (error) {
     historySummary.textContent = error.message;
   }
 }
 
-// Deleting waits out the Undo window, like removing a person.
+// Deleting a saved shortlist or film waits out the Undo window.
 async function finishDelete() {
   if (!pendingDelete) return;
-  const { id, item, timer } = pendingDelete;
+  const { url, item, event, summarize, restore, timer } = pendingDelete;
   clearTimeout(timer);
   pendingDelete = null;
   hideToast();
   try {
-    await api(`/api/shortlists/${id}`, { method: 'DELETE' });
-    captureEvent('shortlist_saved_deleted', {});
+    await api(url, { method: 'DELETE' });
+    captureEvent(event, {});
     item.remove();
   } catch (error) {
     item.hidden = false;
-    summarizeSaved();
+    restore?.();
+    summarize();
     showToast(error.message);
   }
 }
 
 function undoDelete() {
-  const { item, timer } = pendingDelete;
+  const { item, summarize, restore, timer } = pendingDelete;
   clearTimeout(timer);
   pendingDelete = null;
   item.hidden = false;
+  restore?.();
   hideToast();
-  summarizeSaved();
+  summarize();
 }
 
 async function deleteSaved(id, item) {
   await finishDelete();
   item.hidden = true;
   summarizeSaved();
-  pendingDelete = { id, item, timer: setTimeout(finishDelete, UNDO_WINDOW_MS) };
+  pendingDelete = {
+    url: `/api/shortlists/${id}`,
+    item,
+    event: 'shortlist_saved_deleted',
+    summarize: summarizeSaved,
+    timer: setTimeout(finishDelete, UNDO_WINDOW_MS),
+  };
   showToast('Deleted a saved shortlist.', { label: 'Undo', run: undoDelete });
 }
 
@@ -1071,7 +1179,7 @@ function setUpNavigation() {
 
   // Leaving the page ends the Undo window, so the removal still has to reach the server.
   window.addEventListener('pagehide', () => {
-    if (pendingDelete) fetch(`/api/shortlists/${pendingDelete.id}`, { method: 'DELETE', keepalive: true });
+    if (pendingDelete) fetch(pendingDelete.url, { method: 'DELETE', keepalive: true });
     if (quizSaveTimer) {
       fetch('/api/setup/quiz', {
         method: 'PUT',
@@ -1110,7 +1218,10 @@ function setAccountMode(nextMode) {
 function openAccountDialog() {
   setAccountMode('login');
   accountForm.reset();
-  accountReason.hidden = !saveAfterSignIn;
+  accountReason.hidden = !saveAfterSignIn && !filmToSaveAfterSignIn;
+  accountReason.textContent = filmToSaveAfterSignIn
+    ? `Sign in or create an account to save ${filmToSaveAfterSignIn.title} for later.`
+    : 'Sign in or create an account to save this shortlist.';
   accountDialog.showModal();
 }
 
@@ -1144,6 +1255,12 @@ async function submitAccount(event) {
       saveAfterSignIn = false;
       startSave();
     }
+    await loadSavedFilmIds().catch(() => {});
+    if (filmToSaveAfterSignIn) {
+      const film = filmToSaveAfterSignIn;
+      filmToSaveAfterSignIn = null;
+      if (!savedFilmIds.has(film.id)) await toggleLater(film);
+    }
   } catch (error) {
     accountError.textContent = error.message;
     accountError.hidden = false;
@@ -1164,6 +1281,8 @@ async function signOut() {
     if (currentStep() === 'history' || !backToSaved.hidden) showStep('you');
     saveButton.disabled = false;
     saveButton.textContent = 'Save shortlist';
+    savedFilmIds = new Set();
+    refreshLaterButtons();
     if (!nameForm.hidden) cancelSave();
     captureEvent('account_signed_out', {});
     showToast('Signed out.');
@@ -1182,7 +1301,10 @@ function setUpAccount() {
   document.getElementById('name-cancel').addEventListener('click', cancelSave);
   // Closing the dialog without signing in drops the pending save.
   accountDialog.addEventListener('close', () => {
-    if (!account) saveAfterSignIn = false;
+    if (!account) {
+      saveAfterSignIn = false;
+      filmToSaveAfterSignIn = null;
+    }
   });
   signOutButton.addEventListener('click', signOut);
   myShortlistsButton.addEventListener('click', openHistory);
@@ -1206,6 +1328,8 @@ async function start() {
     await setUpFinder();
     await accountChecked;
     quizAnswers = await loadQuiz();
+    // Signing in is optional, so saved films that can't load just leave every card unsaved.
+    loadSavedFilmIds().catch(() => {});
   } catch (error) {
     showStep('you');
     showToast(error.message);

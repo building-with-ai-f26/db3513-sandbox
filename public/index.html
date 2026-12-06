@@ -189,6 +189,9 @@
       <div class="actions">
         <button type="button" class="secondary" id="history-start" data-go-to="you" hidden>Build a shortlist</button>
       </div>
+      <h3 class="card-heading later-heading">Saved for later</h3>
+      <p class="more" id="later-summary"></p>
+      <ol class="saved-list" id="later-list"></ol>
     </section>
   </main>
 
@@ -267,6 +270,19 @@
     </li>
   </template>
 
+  <template id="later-template">
+    <li class="saved">
+      <div class="later-film">
+        <span class="saved-name" data-field="title"></span>
+        <span class="saved-meta" data-field="meta"></span>
+        <span class="saved-titles" data-field="why"></span>
+      </div>
+      <div class="saved-actions">
+        <button type="button" class="quiet" data-field="remove">Remove</button>
+      </div>
+    </li>
+  </template>
+
   <template id="pick-template">
     <li class="pick">
       <span class="pick-number" aria-hidden="true"></span>
@@ -286,6 +302,7 @@
         <p class="film-note pick-facts" data-field="facts"></p>
         <div class="pick-actions">
           <button type="button" class="veto" data-field="veto">Not tonight</button>
+          <button type="button" class="veto later" data-field="later" aria-pressed="false">Save for later</button>
           <details class="help" data-field="watch-details" hidden>
             <summary>Where to watch</summary>
             <ul class="watch-options" data-field="watch"></ul>

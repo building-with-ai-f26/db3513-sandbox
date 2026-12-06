@@ -5,7 +5,7 @@
 ## 1. Project Overview
 - **What this repo builds:** The Shortlist, a web app that picks five to eight movies for tonight, for one person or a group. Picks come from a few quick questions for up to six people, optionally limited to the streaming services you have, with where to watch each film.
 - **Primary user & core workflow:** See the living PRD in `docs/index.html`. In short: say who's watching by answering a few questions, choose tonight's mood, get a shortlist with a "why this pick" line for each film.
-- **Tech stack:** Node.js 26 / Express 5 server (`server/`) / plain HTML, CSS and JavaScript front end (`public/`) / a JSON file in `data/` for the TMDB cache / Postgres (`pg`) for accounts, saved shortlists and signed-in setups when `DATABASE_URL` is set, otherwise JSON files in `data/` / TMDB API for films and where to watch / Anthropic API (`@anthropic-ai/sdk`, model `claude-opus-5-5`) for picks / PostHog for analytics / Render for hosting (`render.yaml`).
+- **Tech stack:** Node.js 26 / Express 5 server (`server/`) / plain HTML, CSS and JavaScript front end (`public/`) / a JSON file in `data/` for the TMDB cache / Postgres (`pg`) for accounts, saved shortlists, films saved for later and signed-in setups when `DATABASE_URL` is set, otherwise JSON files in `data/` / TMDB API for films and where to watch / Anthropic API (`@anthropic-ai/sdk`, model `claude-opus-5-5`) for picks / PostHog for analytics / Render for hosting (`render.yaml`).
 
 ## 2. Commands
 - **Set up keys:** `cp .env.example .env`, then fill in `TMDB_API_TOKEN`, `ANTHROPIC_API_KEY`, `POSTHOG_PROJECT_TOKEN` and `POSTHOG_HOST`. `DATABASE_URL` is optional locally (accounts fall back to a JSON file) and required on Render. `OPENROUTER_API_KEY` is not used by the app.
@@ -51,5 +51,5 @@ Never put a secret's value in `render.yaml` or any committed file: secrets go in
 
 **What to know about the free plan**
 - The service sleeps after about 15 minutes without visitors, so the first request after that takes up to a minute.
-- The disk is wiped on every deploy and restart. That clears the TMDB cache and in-memory rate limits and sign-in lockouts. Accounts, saved shortlists and signed-in setups survive because they live in Postgres.
+- The disk is wiped on every deploy and restart. That clears the TMDB cache and in-memory rate limits and sign-in lockouts. Accounts, saved shortlists, films saved for later and signed-in setups survive because they live in Postgres.
 - The app-wide cap of 50 shortlists a day (`limitDailyShortlists` in `server/index.js`) is the main guard on Claude spend, alongside the Anthropic spend limit.
