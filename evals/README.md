@@ -1,10 +1,10 @@
 # Shortlist evals
 
-Ten inputs for checking shortlist quality: 5 normal, 3 messy and 2 adversarial. The rubric and the before-and-after scorecard are on the product page (`docs/index.html`, "Output Quality Evals").
+Eight quiz inputs for checking shortlist quality: 4 normal, 2 messy and 2 adversarial. The rubric and the before-and-after scorecard are on the product page (`docs/index.html`, "Output Quality Evals").
 
 - `test-set.json`: the inputs, each with what it probes and what a good result looks like.
-- `run.js`: runs every case through the same steps as `/api/quiz-shortlist` and `/api/shortlist`, with real TMDB and Claude, and saves one JSON file per case.
-- `results/before`, `results/after`: the runs before and after the Build 4 fixes. Prompt text is left out to keep them short.
+- `run.js`: runs every case through the same steps as `/api/quiz-shortlist`, with real TMDB and Claude, and saves one JSON file per case.
+- `results/before`, `results/after`: the runs before and after the Build 4 fixes. Prompt text is left out to keep them short. They also hold the two Letterboxd cases (`normal-5`, `messy-3`), which were retired when Letterboxd mode was removed.
 
 Run from the repo root:
 
@@ -12,7 +12,7 @@ Run from the repo root:
 node --env-file=.env evals/run.js <label>
 ```
 
-Results land in `evals/results/<label>/`. Each case that reaches Claude is a paid call, so a full run costs about as much as nine shortlists. `npm test` stays free.
+Results land in `evals/results/<label>/`. Each case that reaches Claude is a paid call, so a full run costs about as much as eight shortlists. `npm test` stays free.
 
 ## The rubric
 

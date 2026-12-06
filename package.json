@@ -1,7 +1,7 @@
 {
   "name": "db3513-sandbox",
   "version": "1.0.0",
-  "description": "A daily shortlist of five or six movies, for one person or a blend of two, built from Letterboxd history and limited to the streaming services you already pay for.",
+  "description": "A shortlist of eight movies for tonight, for one person or a group of up to six, built from a few quick questions and optionally limited to the streaming services you have.",
   "homepage": "https://github.com/demarsberhe-nyu/db3513-sandbox#readme",
   "bugs": {
     "url": "https://github.com/demarsberhe-nyu/db3513-sandbox/issues"
@@ -28,10 +28,7 @@
     "@opentelemetry/exporter-logs-otlp-http": "^0.301.2",
     "@opentelemetry/resources": "^3.1.1",
     "@opentelemetry/sdk-logs": "^3.1.1",
-    "adm-zip": "^0.6.1",
-    "csv-parse": "^7.0.3",
     "express": "^5.3.0",
-    "multer": "^2.5.0",
     "pg": "^8.23.1"
   }
 }

@@ -1,4 +1,3 @@
-const { mapWithLimit, REGIONS, SERVICES } = require('./candidates');
 const { MOODS } = require('./shortlist');
 
 const MAX_NAME_LENGTH = 40;
@@ -10,6 +9,35 @@ const DISCOVER_PAGES_PER_PERSON = 2;
 const MAX_CANDIDATES_CHECKED = 60;
 const MAX_TMDB_REQUESTS_AT_ONCE = 8;
 const RECENT_YEARS = 5;
+
+const REGIONS = ['US', 'CA', 'GB', 'AU'];
+
+// providerIds are TMDB's numbers for each service.
+const SERVICES = [
+  { id: 'netflix', name: 'Netflix', providerIds: [8] },
+  { id: 'hulu', name: 'Hulu', providerIds: [15] },
+  { id: 'max', name: 'Max', providerIds: [1899] },
+  { id: 'prime', name: 'Prime Video', providerIds: [9] },
+  { id: 'disney', name: 'Disney+', providerIds: [337] },
+  { id: 'apple', name: 'Apple TV+', providerIds: [350] },
+];
+
+// Runs work on every item, a few at a time, and keeps the results in order.
+async function mapWithLimit(items, limit, work) {
+  const results = new Array(items.length);
+  let nextIndex = 0;
+
+  async function worker() {
+    while (nextIndex < items.length) {
+      const index = nextIndex;
+      nextIndex += 1;
+      results[index] = await work(items[index]);
+    }
+  }
+
+  await Promise.all(Array.from({ length: Math.min(limit, items.length) }, worker));
+  return results;
+}
 
 // ids are TMDB's genre numbers, and names match the genres TMDB returns for a film.
 const GENRES = [
@@ -283,7 +311,10 @@ module.exports = {
   describeViewer,
   buildQuizCandidates,
   eraYears,
+  mapWithLimit,
   GENRES,
   ERAS,
+  SERVICES,
+  REGIONS,
   MAX_CANDIDATES_CHECKED,
 };

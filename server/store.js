@@ -3,16 +3,10 @@ const path = require('path');
 const { getPool } = require('./db');
 
 const DATA_DIR = process.env.DATA_DIR || path.join(__dirname, '..', 'data');
-const PROFILES_FILE = path.join(DATA_DIR, 'profiles.json');
-const SESSIONS_DIR = path.join(DATA_DIR, 'sessions');
 const TMDB_CACHE_FILE = path.join(DATA_DIR, 'tmdb-cache.json');
 const ACCOUNTS_FILE = path.join(DATA_DIR, 'accounts.json');
 const SHORTLISTS_FILE = path.join(DATA_DIR, 'shortlists.json');
 const ACCOUNT_SETUPS_FILE = path.join(DATA_DIR, 'account-setups.json');
-// A fresh array each time: callers fill slots in place, so a shared one would leak between people.
-function emptyProfiles() {
-  return [null, null];
-}
 // Older shortlists drop off past this, so one account can't grow without limit.
 const MAX_SAVED_SHORTLISTS = 50;
 const UNIQUE_VIOLATION = '23505';
@@ -31,62 +25,31 @@ function writeJson(file, value) {
   fs.writeFileSync(file, JSON.stringify(value));
 }
 
-// Local runs have no session, so they keep using the single profiles file.
-function profilesFile(sessionId) {
-  return sessionId ? path.join(SESSIONS_DIR, `${sessionId}.json`) : PROFILES_FILE;
-}
-
-// A signed-in person's setup belongs to their account, so it follows them across devices.
+// A signed-in person's quiz answers belong to their account, so they follow them across devices.
 // Postgres when DATABASE_URL is set, otherwise one JSON file keyed by user id.
 async function loadAccountSetup(userId) {
   const db = getPool();
   if (db) {
-    const { rows } = await db.query('SELECT profiles, quiz FROM account_setups WHERE user_id = $1', [userId]);
+    const { rows } = await db.query('SELECT quiz FROM account_setups WHERE user_id = $1', [userId]);
     return rows[0] ?? null;
   }
   return readJson(ACCOUNT_SETUPS_FILE, {})[userId] ?? null;
 }
 
-// Changes only the fields given, so saving profiles never touches quiz answers and the other way round.
-async function saveAccountSetup(userId, changes) {
+// The table's old profiles column is left as it is, so an older build can still read it.
+async function saveAccountSetup(userId, { quiz }) {
   const db = getPool();
   if (db) {
-    const current = (await loadAccountSetup(userId)) ?? { profiles: emptyProfiles(), quiz: null };
-    const next = { ...current, ...changes };
     await db.query(
-      `INSERT INTO account_setups (user_id, profiles, quiz, updated_at) VALUES ($1, $2, $3, now())
-        ON CONFLICT (user_id) DO UPDATE SET profiles = $2, quiz = $3, updated_at = now()`,
-      [userId, JSON.stringify(next.profiles), next.quiz === null ? null : JSON.stringify(next.quiz)],
+      `INSERT INTO account_setups (user_id, quiz, updated_at) VALUES ($1, $2, now())
+        ON CONFLICT (user_id) DO UPDATE SET quiz = $2, updated_at = now()`,
+      [userId, quiz === null ? null : JSON.stringify(quiz)],
     );
     return;
   }
   const setups = readJson(ACCOUNT_SETUPS_FILE, {});
-  setups[userId] = { profiles: emptyProfiles(), quiz: null, ...setups[userId], ...changes };
+  setups[userId] = { ...setups[userId], quiz };
   writeJson(ACCOUNT_SETUPS_FILE, setups);
-}
-
-// The owner is { userId } when signed in, or { sessionId } (undefined locally) when not.
-// Always two slots: one filled is solo mode, two filled is blend mode.
-async function loadProfiles(owner) {
-  if (owner.userId) return (await loadAccountSetup(owner.userId))?.profiles ?? emptyProfiles();
-  return readJson(profilesFile(owner.sessionId), emptyProfiles());
-}
-
-async function saveProfiles(profiles, owner) {
-  if (owner.userId) {
-    await saveAccountSetup(owner.userId, { profiles });
-    return;
-  }
-  writeJson(profilesFile(owner.sessionId), profiles);
-}
-
-function deleteExpiredSessions(lifetimeMs, now = Date.now()) {
-  if (!fs.existsSync(SESSIONS_DIR)) return;
-
-  for (const name of fs.readdirSync(SESSIONS_DIR)) {
-    const file = path.join(SESSIONS_DIR, name);
-    if (now - fs.statSync(file).mtimeMs > lifetimeMs) fs.rmSync(file, { force: true });
-  }
 }
 
 function loadTmdbCache() {
@@ -300,11 +263,8 @@ module.exports = {
   findAccountSession,
   deleteAccountSession,
   deleteExpiredAccountSessions,
-  loadProfiles,
-  saveProfiles,
   loadAccountSetup,
   saveAccountSetup,
-  deleteExpiredSessions,
   loadTmdbCache,
   saveTmdbCache,
 };

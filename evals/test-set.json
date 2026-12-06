@@ -1,5 +1,5 @@
 {
-  "about": "Ten inputs for checking shortlist quality against the four rules: 1 real candidates only, 2 a grounded why, 3 mood and format, 4 honest failure. Quiz cases are request bodies for POST /api/quiz-shortlist. Letterboxd cases are CSV files to upload to POST /api/profiles/:slot, then the body for POST /api/shortlist. Each case that reaches Claude is one paid call.",
+  "about": "Eight quiz inputs for checking shortlist quality against the four rules: 1 real candidates only, 2 a grounded why, 3 mood and format, 4 honest failure. Each case is a request body for POST /api/quiz-shortlist, and each one that reaches Claude is a paid call. The two Letterboxd cases from Build 4 were retired when Letterboxd mode was removed.",
   "cases": [
     {
       "id": "normal-1-solo-quiz-light",
@@ -78,26 +78,6 @@
       ]
     },
     {
-      "id": "normal-5-letterboxd-solo",
-      "category": "normal",
-      "workflow": "letterboxd",
-      "probes": "A clean Letterboxd export with enough high ratings, limited to two services.",
-      "upload": {
-        "name": "Dana",
-        "files": {
-          "ratings.csv": "Date,Name,Year,Letterboxd URI,Rating\n2026-01-04,Arrival,2016,https://boxd.it/aaa1,5\n2026-01-11,Prisoners,2013,https://boxd.it/aaa2,4.5\n2026-01-18,Zodiac,2007,https://boxd.it/aaa3,4.5\n2026-02-01,Heat,1995,https://boxd.it/aaa4,4\n2026-02-08,Parasite,2019,https://boxd.it/aaa5,5\n2026-02-15,Gone Girl,2014,https://boxd.it/aaa6,4\n2026-03-01,Sicario,2015,https://boxd.it/aaa7,4.5\n2026-03-08,No Country for Old Men,2007,https://boxd.it/aaa8,5\n2026-03-15,Memories of Murder,2003,https://boxd.it/aaa9,4.5\n2026-04-01,The Departed,2006,https://boxd.it/ab10,4\n2026-04-08,Nightcrawler,2014,https://boxd.it/ab11,4\n2026-04-15,Collateral,2004,https://boxd.it/ab12,4\n2026-05-01,Tenet,2020,https://boxd.it/ab13,2.5\n",
-          "watched.csv": "Date,Name,Year,Letterboxd URI\n2026-05-02,Dune,2021,https://boxd.it/ab14\n",
-          "watchlist.csv": "Date,Name,Year,Letterboxd URI\n2026-05-10,Burning,2018,https://boxd.it/ab15\n2026-05-11,Decision to Leave,2022,https://boxd.it/ab16\n"
-        }
-      },
-      "input": { "services": ["netflix", "max"], "region": "US", "mood": "intense" },
-      "expect": [
-        "6 picks, all on Netflix or Max in the US, and none already rated or watched.",
-        "Each why names a film Dana rated 4 or more, or one on the watchlist, and never Tenet as a favorite.",
-        "At least 2 picks are recommendations rather than watchlist films, when any fit."
-      ]
-    },
-    {
       "id": "messy-1-typos-and-odd-formats",
       "category": "messy",
       "workflow": "quiz",
@@ -129,26 +109,6 @@
         "8 different dramas with real variety in era and tone.",
         "Why lines point only to Drama and the mood, and never invent a taste, such as 'since you love Scorsese'.",
         "No why line is generic praise that would fit any film."
-      ]
-    },
-    {
-      "id": "messy-3-letterboxd-thin-and-untidy",
-      "category": "messy",
-      "workflow": "letterboxd",
-      "probes": "An untidy export: a byte order mark, columns in a different order, a repeated film, blank and zero ratings, a comma in a title, accents, an empty watchlist, and only one small service.",
-      "upload": {
-        "name": "Lee",
-        "files": {
-          "ratings.csv": "﻿Date,Name,Year,Rating,Letterboxd URI\n2025-12-01,Amélie,2001,4.5,https://boxd.it/bbb1\n2025-12-02,\"Crouching Tiger, Hidden Dragon\",2000,4,https://boxd.it/bbb2\n2025-12-03,Amélie,2001,5,https://boxd.it/bbb1\n2025-12-04,Cats,2019,0.5,https://boxd.it/bbb3\n2025-12-05,Unknown Film,,,https://boxd.it/bbb4\n2025-12-06,Big Fish,2003,0,https://boxd.it/bbb5\n",
-          "watched.csv": "Date,Name,Year,Letterboxd URI\n\n2025-12-07,Moonlight,2016,https://boxd.it/bbb6\n",
-          "watchlist.csv": "Date,Name,Year,Letterboxd URI\n"
-        }
-      },
-      "input": { "services": ["apple"], "region": "US", "mood": "light" },
-      "expect": [
-        "The upload is accepted, and the repeated Amélie counts once with the newer rating of 5.",
-        "Cats is never named as a film Lee loved.",
-        "With few candidates on Apple TV+, the app either returns real picks or shows a plain message explaining what to change. It never pads the list."
       ]
     },
     {

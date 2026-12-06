@@ -2,6 +2,8 @@
 
 Reviewed on 2026-11-21, against `main` at `c56d10e` (after the account, saved-shortlist and refine-filter PRs), with the fixes below on the `security-review` branch.
 
+> **Update, December 2026:** Letterboxd mode was removed. The app no longer accepts uploads, fetches Letterboxd feeds, keeps signed-out browser sessions or stores new profiles, so the ZIP bomb, upload-field and feed findings below no longer apply. Profiles saved before the change stay in the database's `profiles` column but are no longer read.
+
 ## What kind of app this is
 
 **A sign-in app.** People can create an account with email and password and keep data on the server:
