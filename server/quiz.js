@@ -1,4 +1,4 @@
-const { mapWithLimit, REGIONS } = require('./candidates');
+const { mapWithLimit, REGIONS, SERVICES } = require('./candidates');
 const { MOODS } = require('./shortlist');
 
 const MAX_NAME_LENGTH = 40;
@@ -94,14 +94,17 @@ function readPerson(answers) {
 
 // Checks everything a visitor sent, since none of it comes from a saved profile.
 function readAnswers(body) {
-  const { people, mood, region } = body ?? {};
+  const { people, mood, region, services = [] } = body ?? {};
   if (!Array.isArray(people) || people.length === 0 || people.length > MAX_PEOPLE) {
     throw new Error('Answer the questions for one or two people.');
   }
   if (!REGIONS.includes(region)) throw new Error('Pick a region from the list.');
   if (!MOODS.some(({ id }) => id === mood)) throw new Error("Pick tonight's mood.");
+  if (!Array.isArray(services) || !services.every((id) => SERVICES.some((service) => service.id === id))) {
+    throw new Error('Pick services from the list.');
+  }
 
-  return { people: people.map(readPerson), mood, region };
+  return { people: people.map(readPerson), mood, region, services: [...new Set(services)] };
 }
 
 // Answers saved to an account can be half-filled (a blank name, no genres yet),
@@ -167,7 +170,8 @@ function hasWayToWatch(options) {
   return Object.values(options).some((names) => names.length > 0);
 }
 
-async function buildQuizCandidates({ people, region, tmdb, subgenres = [], filmPeople = [] }) {
+async function buildQuizCandidates({ people, region, tmdb, services = [], subgenres = [], filmPeople = [] }) {
+  const picked = SERVICES.filter((service) => services.includes(service.id));
   const avoidGenreIds = [...new Set(people.flatMap((person) => person.avoidGenreIds))];
   const avoidNames = new Set(genreNames(avoidGenreIds));
   const pool = new Map();
@@ -250,7 +254,20 @@ async function buildQuizCandidates({ people, region, tmdb, subgenres = [], filmP
       return;
     }
 
-    candidates.push({ ...film, watchOptions, sources: toCheck[index].sources });
+    // Services are optional. When some are picked, only films streaming on them count.
+    const providerIds = providersByRegion?.[region] ?? [];
+    const onServices = picked.filter((service) => service.providerIds.some((id) => providerIds.includes(id)));
+    if (picked.length > 0 && onServices.length === 0) {
+      notAvailable += 1;
+      return;
+    }
+
+    candidates.push({
+      ...film,
+      watchOptions,
+      ...(picked.length > 0 ? { services: onServices.map((service) => service.name) } : {}),
+      sources: toCheck[index].sources,
+    });
   });
 
   return {

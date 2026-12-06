@@ -43,7 +43,7 @@ function fakeTmdb(movies, { discover = {}, recommendations = {} } = {}) {
         posterPath: '/p.jpg',
         overview: '',
         genres: movie.genres ?? [],
-        providersByRegion: {},
+        providersByRegion: movie.providers ?? {},
       };
       if (movie.watch !== null) details.watchOptionsByRegion = movie.watch ?? WATCH_ON_TUBI;
       return details;
@@ -88,6 +88,8 @@ test('rejects answers that are missing or out of range', () => {
     [{ people: [{ name: 'Sam', genres: [COMEDY], era: 'future' }] }, /era/],
     [{ region: 'XX' }, /region/],
     [{ mood: 'sleepy' }, /mood/],
+    [{ services: ['tubi'] }, /services/],
+    [{ services: 'netflix' }, /services/],
   ];
   for (const [overrides, message] of cases) {
     assert.throws(() => readAnswers(answers(overrides)), message);
@@ -180,6 +182,32 @@ test('keeps films with any way to watch, and says where', async () => {
   assert.deepEqual(candidates[0].watchOptions, rentOnly.US);
   assert.equal(stats.notAvailable, 2);
   assert.equal(candidates[0].providersByRegion, undefined);
+});
+
+test('services are optional, and a repeated one counts once', () => {
+  assert.deepEqual(readAnswers(answers()).services, []);
+  assert.deepEqual(readAnswers(answers({ services: ['netflix', 'netflix', 'max'] })).services, ['netflix', 'max']);
+});
+
+test('with services picked, keeps only films streaming on them, and says which', async () => {
+  const NETFLIX = 8;
+  const PRIME = 9;
+  const tmdb = fakeTmdb(
+    [
+      movie(1, { providers: { US: [NETFLIX] } }),
+      movie(2, { providers: { US: [PRIME] } }),
+      movie(3, { providers: { GB: [NETFLIX] } }),
+      movie(4),
+    ],
+    { discover: { [COMEDY]: [1, 2, 3, 4] } },
+  );
+  const { people, region, services } = readAnswers(answers({ services: ['netflix'] }));
+
+  const { candidates, stats } = await buildQuizCandidates({ people, region, services, tmdb });
+
+  assert.deepEqual(candidates.map(({ id }) => id), [1]);
+  assert.deepEqual(candidates[0].services, ['Netflix']);
+  assert.equal(stats.notAvailable, 3);
 });
 
 test('keeps a film cached before watch options were saved', async () => {
