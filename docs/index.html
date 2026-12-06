@@ -151,6 +151,15 @@
       gap: 12px;
       margin-bottom: 12px;
     }
+    .demo-video {
+      display: block;
+      width: 100%;
+      height: auto;
+      margin-bottom: 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #000;
+    }
     .gallery img {
       display: block;
       width: 100%;
@@ -225,6 +234,7 @@
         <strong>Current Status:</strong> Live app on Render<br />
         <strong>Try it:</strong> <a href="https://the-shortlist-2m9i.onrender.com/">the-shortlist-2m9i.onrender.com</a> (the first visit after a quiet spell can take up to a minute while the free server wakes up)
       </p>
+      <video class="demo-video" src="video/the-shortlist-demo.mp4" width="3067" height="1614" controls muted playsinline preload="metadata" aria-label="One-minute demo of The Shortlist: answering the quiz and getting a shortlist." onplay="window.posthog && posthog.capture('played_demo_video')"></video>
       <div class="gallery">
         <img src="img/the-shortlist-1.png" width="1813" height="1389" loading="lazy" alt="Step 1, You: a form asking for a name and a Letterboxd export file." />
         <img src="img/the-shortlist-2.png" width="1501" height="1521" loading="lazy" alt="Step 1 after upload: a profile showing 95 films on the watchlist, 96 watched, 65 rated and 385 Netflix titles read." />
