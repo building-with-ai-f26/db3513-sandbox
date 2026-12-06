@@ -1,5 +1,5 @@
 // Runs evals/test-set.json through the same steps as the quiz shortlist endpoint.
-// Usage: node --env-file=.env evals/run.js <label>   (each case that reaches Claude is a paid call)
+// Usage: node --env-file=.env evals/run.js <label> [case ids...]   (each case that reaches Claude is a paid call)
 const path = require('path');
 const fs = require('fs');
 const repo = path.join(__dirname, '..');
@@ -14,6 +14,7 @@ const { readSubgenres, filterBySubgenres } = req('server/subgenres');
 const { readFilmPeople, filterByFilmPeople } = req('server/film-people');
 
 const label = process.argv[2] || 'run';
+const only = process.argv.slice(3);
 const outDir = path.join(__dirname, 'results', label);
 fs.mkdirSync(outDir, { recursive: true });
 
@@ -76,7 +77,7 @@ async function runCase(c) {
 }
 
 (async () => {
-  const queue = [...cases];
+  const queue = cases.filter((c) => only.length === 0 || only.includes(c.id));
   await Promise.all(Array.from({ length: 4 }, async () => {
     while (queue.length) await runCase(queue.shift());
   }));

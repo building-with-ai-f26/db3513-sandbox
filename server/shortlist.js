@@ -15,7 +15,8 @@ const PICK_SLOTS = Array.from({ length: QUIZ_PICKS + BACKUP_PICKS }, (_, index) 
 const MAX_ATTEMPTS = 2;
 const MAX_LOGGED_ANSWER_LENGTH = 4000;
 const TOP_RATED_PER_PERSON = 30;
-const SOURCES_PER_FILM = 4;
+// Enough for every viewer in a group of six, each found by genre and by a favorite.
+const SOURCES_PER_FILM = 12;
 const MAX_OUTPUT_TOKENS = 16000;
 const MIN_WORDS_IN_REASON = 3;
 
@@ -60,7 +61,7 @@ function picksSchema(count, fromQuiz) {
 }
 
 // Quiz viewers have no history, so their picks are tied to what they said they're into.
-function systemPrompt(count, backups, fromQuiz, hasSubgenres, hasFilmPeople) {
+function systemPrompt(count, backups, fromQuiz, hasSubgenres, hasFilmPeople, isGroup) {
   const tasteRules = fromQuiz
     ? [
       `First write "plan": the ids of all ${count} films you chose, in order. Then fill every pick from that plan.`,
@@ -77,7 +78,12 @@ function systemPrompt(count, backups, fromQuiz, hasSubgenres, hasFilmPeople) {
       ? [`The last ${backups} are backups, shown only if the viewers turn down an earlier pick, so rank them below the others.`]
       : []),
     'Use only ids from the candidates list, and never repeat a film.',
-    'With more than one viewer, favor films they are all likely to enjoy.',
+    ...(isGroup
+      ? [
+        'Each film\'s "sources" lists whose taste it fits. Put films that fit everyone first.',
+        'Then make sure every viewer has at least one pick that fits them, so nobody\'s taste is left out, and never let one viewer\'s favorites fill the list.',
+      ]
+      : []),
     ...(hasSubgenres
       ? ['The viewers asked for the subgenres in "subgenres". Pick only films that clearly fit at least one, judging from genres and overview, and name the subgenre a film fits in its "why".']
       : []),
@@ -194,7 +200,7 @@ function checkPicks(picks, candidates, shown) {
   return { picks: checked.slice(0, shown), backups: checked.slice(shown) };
 }
 
-async function askClaude({ claude, model, count, backups, content, fromQuiz, hasSubgenres, hasFilmPeople, effort }) {
+async function askClaude({ claude, model, count, backups, content, fromQuiz, hasSubgenres, hasFilmPeople, isGroup, effort }) {
   try {
     return await claude.beta.messages.create({
       model,
@@ -205,7 +211,7 @@ async function askClaude({ claude, model, count, backups, content, fromQuiz, has
         effort,
         format: { type: 'json_schema', schema: picksSchema(count, fromQuiz) },
       },
-      system: systemPrompt(count, backups, fromQuiz, hasSubgenres, hasFilmPeople),
+      system: systemPrompt(count, backups, fromQuiz, hasSubgenres, hasFilmPeople, isGroup),
       messages: [{ role: 'user', content }],
     });
   } catch (error) {
@@ -250,12 +256,13 @@ async function buildShortlist({
   const content = describeRequest({ candidates, people, mood, count, subgenres, filmPeople });
   const hasSubgenres = subgenres.length > 0;
   const hasFilmPeople = filmPeople.length > 0;
+  const isGroup = people.length > 1;
   let lastError;
 
   // A bad answer usually comes right on a second try. API failures are not retried here.
   for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt += 1) {
     const response = await askClaude({
-      claude, model, count, backups, content, fromQuiz, hasSubgenres, hasFilmPeople, effort,
+      claude, model, count, backups, content, fromQuiz, hasSubgenres, hasFilmPeople, isGroup, effort,
     });
     try {
       const checked = checkPicks(readPicks(response, count), candidates, shown);

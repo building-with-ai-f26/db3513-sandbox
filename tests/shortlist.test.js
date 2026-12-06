@@ -261,6 +261,29 @@ test('a group labels a pick for everyone, for some of them, or for one person', 
   assert.deepEqual(picks.map(({ label }) => label), ['Everyone', 'Sam and Alex', "Jo's pick"]);
 });
 
+test('a group is asked to put shared films first and give every viewer a pick of their own', async () => {
+  const group = fakeClaude(reply(SIX_PICKS));
+  await shortlist(group, { people: [SAM, ALEX] });
+  const solo = fakeClaude(reply(SIX_PICKS));
+  await shortlist(solo);
+
+  assert.match(group.requests[0].system, /fit everyone first/);
+  assert.match(group.requests[0].system, /every viewer has at least one pick/);
+  assert.doesNotMatch(solo.requests[0].system, /every viewer/);
+});
+
+test('Claude sees everyone a film suits, even in a group of six', async () => {
+  const names = ['A', 'B', 'C', 'D', 'E', 'F'];
+  const everyone = names.map((person) => ({ type: 'interest', person }));
+  const candidates = [1, 2, 3, 4, 5, 6].map((id) => film(id, everyone));
+  const claude = fakeClaude(reply(SIX_PICKS));
+
+  await shortlist(claude, { candidates, people: names.map((name) => ({ name, topRated: [] })) });
+
+  const sent = JSON.parse(claude.requests[0].messages[0].content.split('\n\n')[1]);
+  assert.equal(sent.candidates[0].sources.length, 6);
+});
+
 test('a refusal gives a clear error instead of an empty shortlist', async () => {
   const response = reply([], { stop_reason: 'refusal', content: [] });
 

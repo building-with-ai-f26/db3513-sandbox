@@ -259,6 +259,29 @@ test('films with an asked-for person are checked even when genre films fill the 
   for (const id of [901, 902, 903]) assert.ok(tmdb.calls.details.includes(id));
 });
 
+test("a film is credited to every viewer whose genres and era it fits, not only whoever's search found it", async () => {
+  const tmdb = fakeTmdb(
+    [
+      movie(1, { genres: ['Comedy', 'Drama'], year: '2010' }),
+      movie(2, { genres: ['Comedy'], year: '2010' }),
+      movie(3, { genres: ['Comedy', 'Drama'], year: '2010' }),
+    ],
+    { discover: { [COMEDY]: [1, 2, 3] } },
+  );
+  const people = [
+    { name: 'Sam', genres: [COMEDY] },
+    { name: 'Alex', genres: [DRAMA] },
+    { name: 'Jo', genres: [DRAMA], era: 'classic' },
+  ];
+
+  const { candidates } = await run(tmdb, people);
+  const creditedTo = (id) => candidates.find((film) => film.id === id).sources.map(({ person }) => person);
+
+  assert.deepEqual(creditedTo(1), ['Sam', 'Alex']);
+  assert.deepEqual(creditedTo(2), ['Sam']);
+  assert.deepEqual(creditedTo(3), ['Sam', 'Alex']);
+});
+
 test('two people share the checks evenly, after films they both match', async () => {
   const movies = Array.from({ length: 2 * MAX_CANDIDATES_CHECKED + 1 }, (_, index) => movie(index + 1));
   const samIds = movies.slice(0, MAX_CANDIDATES_CHECKED).map(({ id }) => id);
