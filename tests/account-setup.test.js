@@ -103,7 +103,7 @@ test('half-filled quiz answers can be saved, but malformed ones cannot', async (
   const halfFilled = [{ name: '', genres: [], avoid: [], favorites: [], era: 'any' }];
   const bad = [
     [{ ...quiz()[0], genres: [99999] }],
-    [...quiz(), ...quiz(), ...quiz()],
+    Array.from({ length: 7 }, (_, index) => quiz(`P${index}`)[0]),
     [{ ...quiz()[0], era: 'future' }],
     [{ ...quiz()[0], favorites: ['a', 'b', 'c', 'd'] }],
     'not a list',

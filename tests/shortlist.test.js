@@ -249,6 +249,18 @@ test('blend mode labels a pick by whose taste it came from', async () => {
   assert.deepEqual(picks.map(({ label }) => label), ["Sam's pick", 'Both of you', "Alex's pick"]);
 });
 
+test('a group labels a pick for everyone, for some of them, or for one person', async () => {
+  const JO = { name: 'Jo', topRated: [] };
+  const from = (...names) => names.map((person) => ({ type: 'watchlist', person }));
+  const candidates = [film(1, from('Sam', 'Alex', 'Jo')), film(2, from('Sam', 'Alex')), film(3, from('Jo'))];
+  const { picks } = await shortlist(fakeClaude(reply([pick(1), pick(2), pick(3)])), {
+    candidates,
+    people: [SAM, ALEX, JO],
+  });
+
+  assert.deepEqual(picks.map(({ label }) => label), ['Everyone', 'Sam and Alex', "Jo's pick"]);
+});
+
 test('a refusal gives a clear error instead of an empty shortlist', async () => {
   const response = reply([], { stop_reason: 'refusal', content: [] });
 

@@ -77,7 +77,7 @@ function systemPrompt(count, backups, fromQuiz, hasSubgenres, hasFilmPeople) {
       ? [`The last ${backups} are backups, shown only if the viewers turn down an earlier pick, so rank them below the others.`]
       : []),
     'Use only ids from the candidates list, and never repeat a film.',
-    'With two viewers, favor films both are likely to enjoy.',
+    'With more than one viewer, favor films they are all likely to enjoy.',
     ...(hasSubgenres
       ? ['The viewers asked for the subgenres in "subgenres". Pick only films that clearly fit at least one, judging from genres and overview, and name the subgenre a film fits in its "why".']
       : []),
@@ -128,8 +128,10 @@ function describeRequest({ candidates, people, mood, count, subgenres, filmPeopl
 function labelFor(film, people) {
   if (people.length < 2) return null;
 
-  const names = new Set(film.sources.map((source) => source.person));
-  return names.size > 1 ? 'Both of you' : `${[...names][0]}'s pick`;
+  const names = [...new Set(film.sources.map((source) => source.person))];
+  if (names.length === people.length) return people.length === 2 ? 'Both of you' : 'Everyone';
+  if (names.length === 1) return `${names[0]}'s pick`;
+  return `${names.slice(0, -1).join(', ')} and ${names.at(-1)}`;
 }
 
 function explainApiError(error) {

@@ -4,7 +4,8 @@ const { readFilmPeople } = require('./film-people');
 // each checked for type and size. Anything else is dropped.
 const MAX_PICKS = 8;
 const MAX_BACKUPS = 3;
-const MAX_VIEWERS = 2;
+// Quiz groups have up to 6 people.
+const MAX_VIEWERS = 6;
 const MAX_NAME_LENGTH = 40;
 const MAX_SHORTLIST_NAME_LENGTH = 60;
 const MAX_SHORT_TEXT = 300;
