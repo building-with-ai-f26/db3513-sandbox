@@ -1,10 +1,10 @@
 # The Shortlist
 
-> **One-line pitch:** [Who is this for, and what job does it do for them?]
+> **One-line pitch:** For movie watchers stuck scrolling, solo or in a group, The Shortlist turns a few quick questions into eight picks for tonight.
 
-- **Builder:** [Your Name] (`@github-handle`)
-- **Pod:** [Pod Name / Number]
-- **Product Page & Living PRD:** [Add your GitHub Pages URL]
+- **Builder:** Demars Berhe (`@demarsberhe-nyu`)
+- **Pod:** 13
+- **Product Page & Living PRD:** https://building-with-ai-f26.github.io/db3513-sandbox/
 - **App:** runs locally through Week 4; add a cloud URL in Build 5.
 
 ## Start here: Build 1
