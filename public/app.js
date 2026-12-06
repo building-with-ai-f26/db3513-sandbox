@@ -38,7 +38,6 @@ const container = document.getElementById('container');
 const people = document.getElementById('people');
 const quizPeople = document.getElementById('quiz-people');
 const quizHint = document.getElementById('quiz-hint');
-const modeOptions = document.getElementById('mode-options');
 const servicesField = document.getElementById('services-field');
 const toTonight = document.getElementById('to-tonight');
 const finderForm = document.getElementById('finder-form');
@@ -108,7 +107,8 @@ let saveAfterSignIn = false;
 let quizSaveTimer = null;
 let toastTimer = null;
 let loadingTimer = null;
-let mode = 'letterboxd';
+// Letterboxd mode is switched off, so every visitor answers the quiz.
+let mode = 'quiz';
 let quizAnswers = [];
 let genres = [];
 let eras = [];
@@ -671,7 +671,6 @@ function storeQuiz() {
 
 // Shows whichever setup now applies: the account's when signed in, this browser's when not.
 async function refreshSetup() {
-  profiles = (await api('/api/profiles')).profiles;
   quizAnswers = await loadQuiz();
   setMode(mode);
   if (currentStep() === 'tonight' && !canVisit('tonight')) showStep('you');
@@ -711,7 +710,6 @@ function setMode(nextMode) {
   mode = nextMode;
   writeStored(MODE_STORAGE_KEY, mode);
   const isQuiz = mode === 'quiz';
-  modeOptions.querySelector(`[value="${mode}"]`).checked = true;
   people.hidden = isQuiz;
   quizPeople.hidden = !isQuiz;
   if (isQuiz) {
@@ -1344,7 +1342,6 @@ function setUpNavigation() {
     button.addEventListener('click', () => goToStep(button.dataset.goTo));
   }
   toTonight.addEventListener('click', () => goToStep('tonight'));
-  modeOptions.addEventListener('change', (event) => setMode(event.target.value));
   document.getElementById('try-again').addEventListener('click', () => buildShortlist(lastChoices));
   refineGroups.addEventListener('change', onRefineChange);
   refineButton.addEventListener('click', () => refineShortlist(selectedSubgenres(), selectedPeople));
@@ -1499,7 +1496,6 @@ async function start() {
   const accountChecked = setUpAccount();
   try {
     await setUpFinder();
-    profiles = (await api('/api/profiles')).profiles;
     await accountChecked;
     quizAnswers = await loadQuiz();
   } catch (error) {
@@ -1507,11 +1503,9 @@ async function start() {
     showToast(error.message);
     return;
   }
-  const savedMode = readStored(MODE_STORAGE_KEY) === 'quiz' ? 'quiz' : 'letterboxd';
-  // Someone returning with a profile is ready to choose tonight's film.
   // Quiz answers are about what people are into right now, so they're shown again first.
-  showStep(savedMode === 'letterboxd' && filledCount() > 0 ? 'tonight' : 'you');
-  setMode(savedMode);
+  showStep('you');
+  setMode('quiz');
 }
 
 start();
