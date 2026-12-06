@@ -153,11 +153,12 @@ function createTmdbClient(token, cache = loadTmdbCache()) {
     });
   }
 
-  // Well-reviewed films in any of the given genres, skipping the avoided ones.
+  // Well-reviewed films in any of the given genres (or in all of allGenreIds), skipping the avoided ones.
   // Keyword ids find films by subgenre tag and person ids by cast or crew; any one of each is enough.
   // Provider ids with a region keep only films streaming on those services there.
   function discoverMovies({
     genreIds = [],
+    allGenreIds = [],
     keywordIds = [],
     personIds = [],
     providerIds = [],
@@ -168,7 +169,7 @@ function createTmdbClient(token, cache = loadTmdbCache()) {
     page = 1,
   }) {
     const params = {
-      with_genres: genreIds.join('|'),
+      with_genres: allGenreIds.length > 0 ? allGenreIds.join(',') : genreIds.join('|'),
       without_genres: avoidGenreIds.join(','),
       sort_by: 'vote_average.desc',
       'vote_count.gte': '300',

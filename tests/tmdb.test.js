@@ -193,6 +193,14 @@ test('discovers films in any chosen genre, without avoided ones, within the year
   assert.equal(films[0].title, 'Alpha');
 });
 
+test('discovers films in every one of the given genres', async (t) => {
+  const requests = stubFetch(t, [{ body: { results: [] } }]);
+
+  await createTmdbClient('token', {}).discoverMovies({ allGenreIds: [35, 53] });
+
+  assert.equal(new URL(requests[0].url).searchParams.get('with_genres'), '35,53');
+});
+
 test('lists a service once when it is both free and ad-supported', async (t) => {
   stubFetch(t, [{
     body: {

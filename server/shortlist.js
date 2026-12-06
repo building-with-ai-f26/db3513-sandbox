@@ -17,6 +17,9 @@ const MAX_LOGGED_ANSWER_LENGTH = 4000;
 const TOP_RATED_PER_PERSON = 30;
 // Enough for every viewer in a group of six, each found by genre and by a favorite.
 const SOURCES_PER_FILM = 12;
+// In a group, about half the shown picks fit everyone when enough candidates do,
+// and the rest are split evenly between the viewers.
+const SHARED_PICK_SHARE = 0.5;
 const MAX_OUTPUT_TOKENS = 16000;
 const MIN_WORDS_IN_REASON = 3;
 
@@ -61,7 +64,7 @@ function picksSchema(count, fromQuiz) {
 }
 
 // Quiz viewers have no history, so their picks are tied to what they said they're into.
-function systemPrompt(count, backups, fromQuiz, hasSubgenres, hasFilmPeople, isGroup) {
+function systemPrompt(count, backups, fromQuiz, hasSubgenres, hasFilmPeople, quotas) {
   const tasteRules = fromQuiz
     ? [
       `First write "plan": the ids of all ${count} films you chose, in order. Then fill every pick from that plan.`,
@@ -78,10 +81,14 @@ function systemPrompt(count, backups, fromQuiz, hasSubgenres, hasFilmPeople, isG
       ? [`The last ${backups} are backups, shown only if the viewers turn down an earlier pick, so rank them below the others.`]
       : []),
     'Use only ids from the candidates list, and never repeat a film.',
-    ...(isGroup
+    ...(quotas
       ? [
-        'Each film\'s "sources" lists whose taste it fits. Put films that fit everyone first.',
-        'Then make sure every viewer has at least one pick that fits them, so nobody\'s taste is left out, and never let one viewer\'s favorites fill the list.',
+        'Each film\'s "sources" lists whose taste it fits. A viewer\'s own pick is a film whose sources name only that viewer.',
+        // With nothing to share, each viewer gets picks aimed at them alone instead of a stretched "for you both".
+        quotas.shared > 0
+          ? `Balance the first ${count - backups} picks: ${quotas.shared} that fit everyone, and at least ${quotas.each} of each viewer's own picks, so nobody's taste is left out. Shared films never count as a viewer's own pick.`
+          : `No candidate fits every viewer tonight, so never present a pick as one for everyone. Split the first ${count - backups} picks evenly instead: at least ${quotas.each} of each viewer's own picks.`,
+        'Write a shared pick\'s "why" to everyone it fits, and every other "why" to that viewer by name. Never let one viewer\'s favorites fill the list.',
       ]
       : []),
     ...(hasSubgenres
@@ -200,7 +207,45 @@ function checkPicks(picks, candidates, shown) {
   return { picks: checked.slice(0, shown), backups: checked.slice(shown) };
 }
 
-async function askClaude({ claude, model, count, backups, content, fromQuiz, hasSubgenres, hasFilmPeople, isGroup, effort }) {
+function fitsEveryone(film, people) {
+  return people.every((person) => film.sources.some((source) => source.person === person.name));
+}
+
+// How many shown picks should fit the whole group, and how many each viewer gets on their own.
+function groupQuotas(candidates, people, shown) {
+  const sharedCount = candidates.filter((film) => fitsEveryone(film, people)).length;
+  const shared = Math.min(Math.ceil(shown * SHARED_PICK_SHARE), sharedCount);
+  return { shared, each: Math.floor((shown - shared) / people.length) };
+}
+
+// Claude's ranking can lean toward shared films or one viewer, so the shown picks are refilled
+// from the whole ranked list: shared films up to their quota, then each viewer's own picks up
+// to theirs, then the best-ranked of the rest. Everything keeps Claude's order.
+function balancePicks({ picks, backups }, people, shown, quotas) {
+  const ranked = [...picks, ...backups];
+  const ownCount = new Map(people.map(({ name }) => [name, 0]));
+  let sharedCount = 0;
+
+  const kept = new Set(ranked.filter(({ film }) => {
+    if (fitsEveryone(film, people)) {
+      if (sharedCount >= quotas.shared) return false;
+      sharedCount += 1;
+      return true;
+    }
+    const short = film.sources.map(({ person }) => person).find((name) => ownCount.get(name) < quotas.each);
+    if (short === undefined) return false;
+    ownCount.set(short, ownCount.get(short) + 1);
+    return true;
+  }).slice(0, shown));
+  for (const pick of ranked) {
+    if (kept.size >= shown) break;
+    kept.add(pick);
+  }
+
+  return { picks: ranked.filter((pick) => kept.has(pick)), backups: ranked.filter((pick) => !kept.has(pick)) };
+}
+
+async function askClaude({ claude, model, count, backups, content, fromQuiz, hasSubgenres, hasFilmPeople, quotas, effort }) {
   try {
     return await claude.beta.messages.create({
       model,
@@ -211,7 +256,7 @@ async function askClaude({ claude, model, count, backups, content, fromQuiz, has
         effort,
         format: { type: 'json_schema', schema: picksSchema(count, fromQuiz) },
       },
-      system: systemPrompt(count, backups, fromQuiz, hasSubgenres, hasFilmPeople, isGroup),
+      system: systemPrompt(count, backups, fromQuiz, hasSubgenres, hasFilmPeople, quotas),
       messages: [{ role: 'user', content }],
     });
   } catch (error) {
@@ -256,16 +301,17 @@ async function buildShortlist({
   const content = describeRequest({ candidates, people, mood, count, subgenres, filmPeople });
   const hasSubgenres = subgenres.length > 0;
   const hasFilmPeople = filmPeople.length > 0;
-  const isGroup = people.length > 1;
+  const quotas = people.length > 1 ? groupQuotas(candidates, people, shown) : null;
   let lastError;
 
   // A bad answer usually comes right on a second try. API failures are not retried here.
   for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt += 1) {
     const response = await askClaude({
-      claude, model, count, backups, content, fromQuiz, hasSubgenres, hasFilmPeople, isGroup, effort,
+      claude, model, count, backups, content, fromQuiz, hasSubgenres, hasFilmPeople, quotas, effort,
     });
     try {
-      const checked = checkPicks(readPicks(response, count), candidates, shown);
+      let checked = checkPicks(readPicks(response, count), candidates, shown);
+      if (quotas) checked = balancePicks(checked, people, shown, quotas);
       const withDetails = ({ film, why }) => ({ ...film, why, label: labelFor(film, people) });
       return { picks: checked.picks.map(withDetails), backups: checked.backups.map(withDetails) };
     } catch (error) {

@@ -12,6 +12,7 @@ const {
 const COMEDY = 35;
 const DRAMA = 18;
 const HORROR = 27;
+const THRILLER = 53;
 const WATCH_ON_TUBI = { US: { subscription: [], free: ['Tubi'], rent: [], buy: [] } };
 
 function fakeTmdb(movies, { discover = {}, recommendations = {} } = {}) {
@@ -23,7 +24,9 @@ function fakeTmdb(movies, { discover = {}, recommendations = {} } = {}) {
     calls,
     async discoverMovies(params) {
       calls.discover.push(params);
-      const key = params.personIds ? `person:${params.personIds.join('|')}` : params.genreIds.join('|');
+      const key = params.personIds
+        ? `person:${params.personIds.join('|')}`
+        : params.allGenreIds ? `all:${params.allGenreIds.join(',')}` : params.genreIds.join('|');
       return params.page === 1 ? (discover[key] ?? []).map((id) => summary(byId(id))) : [];
     },
     async findMovie(name) {
@@ -296,4 +299,85 @@ test('two people share the checks evenly, after films they both match', async ()
   // One shared film, then 59 turns: 30 for Sam, who goes first, and 29 for Alex.
   assert.equal(checked.filter((id) => samIds.includes(id)).length, 30);
   assert.equal(checked.filter((id) => alexIds.includes(id) && id !== bothId).length, 29);
+});
+
+test('a group also searches the genres everyone is into, within the era they all allow', async () => {
+  const tmdb = fakeTmdb([movie(1, { genres: ['Drama'] })], { discover: { [DRAMA]: [1] } });
+
+  const { candidates } = await run(tmdb, [
+    { name: 'Sam', genres: [COMEDY, DRAMA], era: 'modern' },
+    { name: 'Alex', genres: [DRAMA, HORROR] },
+  ]);
+
+  const shared = tmdb.calls.discover.filter((call) => call.genreIds?.length === 1 && call.genreIds[0] === DRAMA);
+  assert.equal(shared.length, 1);
+  assert.equal(shared[0].fromYear, 2000);
+  assert.deepEqual(candidates[0].sources.map(({ person }) => person), ['Sam', 'Alex']);
+});
+
+test('a group with no genre in common searches for films that combine their genres', async () => {
+  const tmdb = fakeTmdb([movie(1, { genres: ['Comedy', 'Thriller'] })], {
+    discover: { [`all:${COMEDY},${THRILLER}`]: [1] },
+  });
+
+  const { candidates } = await run(tmdb, [
+    { name: 'Sam', genres: [COMEDY, DRAMA] },
+    { name: 'Alex', genres: [THRILLER] },
+  ]);
+
+  assert.deepEqual(candidates.map(({ id }) => id), [1]);
+  assert.deepEqual(candidates[0].sources.map(({ person }) => person), ['Sam', 'Alex']);
+});
+
+test('films found for the whole group are checked before each person takes turns', async () => {
+  const movies = Array.from({ length: 2 * MAX_CANDIDATES_CHECKED + 1 }, (_, index) => movie(index + 1));
+  const samIds = movies.slice(0, MAX_CANDIDATES_CHECKED).map(({ id }) => id);
+  const alexIds = movies.slice(MAX_CANDIDATES_CHECKED, -1).map(({ id }) => id);
+  const sharedId = movies.at(-1).id;
+  const tmdb = fakeTmdb(movies, {
+    discover: { [COMEDY]: samIds, [DRAMA]: alexIds, [`all:${COMEDY},${DRAMA}`]: [sharedId] },
+  });
+
+  await run(tmdb, [{ name: 'Sam', genres: [COMEDY] }, { name: 'Alex', genres: [DRAMA] }]);
+
+  assert.equal(tmdb.calls.details[0], sharedId);
+});
+
+test('no group search when the eras never overlap, or for one person', async () => {
+  const apart = fakeTmdb([]);
+  await run(apart, [
+    { name: 'Sam', genres: [COMEDY], era: 'classic' },
+    { name: 'Alex', genres: [COMEDY], era: 'modern' },
+  ]);
+  const solo = fakeTmdb([]);
+  await run(solo, [{ name: 'Sam', genres: [COMEDY] }]);
+
+  assert.equal(apart.calls.discover.length, 4);
+  assert.ok(!apart.calls.discover.some((call) => call.allGenreIds));
+  assert.equal(solo.calls.discover.length, 2);
+});
+
+test('a film found by subgenre or person is credited to the viewers it fits, or everyone when it fits nobody', async () => {
+  const tmdb = fakeTmdb(
+    [
+      movie(901, { genres: ['Comedy'] }),
+      movie(902, { genres: ['Drama'] }),
+      movie(903, { genres: ['Horror'] }),
+      movie(904, { genres: ['Comedy', 'Drama'] }),
+    ],
+    { discover: { 'person:7': [901, 902, 903, 904] } },
+  );
+
+  const { candidates } = await buildQuizCandidates({
+    people: readAnswers(answers({ people: [{ name: 'Sam', genres: [COMEDY] }, { name: 'Alex', genres: [DRAMA] }] })).people,
+    region: 'US',
+    tmdb,
+    filmPeople: [{ id: 7, name: 'A Director' }],
+  });
+  const creditedTo = (id) => candidates.find((film) => film.id === id).sources.map(({ person }) => person);
+
+  assert.deepEqual(creditedTo(901), ['Sam']);
+  assert.deepEqual(creditedTo(902), ['Alex']);
+  assert.deepEqual(creditedTo(903), ['Sam', 'Alex']);
+  assert.deepEqual(creditedTo(904), ['Sam', 'Alex']);
 });
