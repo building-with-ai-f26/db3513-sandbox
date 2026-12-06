@@ -84,20 +84,7 @@
 
     <section data-step="you" hidden>
       <h2 class="step-heading" tabindex="-1">Who's watching?</h2>
-      <fieldset class="choices">
-        <legend>How should we get to know you?</legend>
-        <div class="moods" id="mode-options">
-          <label class="mood">
-            <input type="radio" name="mode" value="letterboxd" checked />
-            <span><strong>Use my Letterboxd</strong><small>Your ratings and watchlist, matched to the services you pay for</small></span>
-          </label>
-          <label class="mood">
-            <input type="radio" name="mode" value="quiz" />
-            <span><strong>Answer a few questions</strong><small>No account, uploads or subscription needed</small></span>
-          </label>
-        </div>
-      </fieldset>
-      <div id="people"></div>
+      <div id="people" hidden></div>
       <div id="quiz-people" hidden></div>
       <p class="hint" id="quiz-hint" hidden>Add a name and at least one genre for everyone to continue.</p>
       <button type="button" class="primary-action" id="to-tonight" disabled>Next: choose tonight's mood</button>
