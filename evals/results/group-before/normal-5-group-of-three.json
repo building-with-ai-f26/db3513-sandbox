@@ -1,0 +1,240 @@
+{
+  "id": "normal-5-group-of-three",
+  "category": "normal",
+  "candidateCount": 51,
+  "relaxed": false,
+  "stats": {
+    "checked": 60,
+    "notAvailable": 9,
+    "unmatched": 0
+  },
+  "picks": [
+    {
+      "id": 14836,
+      "title": "Coraline",
+      "year": "2009",
+      "genres": [
+        "Animation",
+        "Family",
+        "Fantasy",
+        "Horror"
+      ],
+      "why": "Maya, it's horror; Ben, it's animated family fantasy. This creepy hidden-door story is one you two can share tonight.",
+      "sources": [
+        {
+          "type": "interest",
+          "person": "Maya"
+        }
+      ]
+    },
+    {
+      "id": 129,
+      "title": "Spirited Away",
+      "year": "2001",
+      "genres": [
+        "Animation",
+        "Family",
+        "Fantasy",
+        "Adventure"
+      ],
+      "why": "Ben, this is the animated family fantasy you're into: a girl trapped in a spirit world must free her transformed parents.",
+      "sources": [
+        {
+          "type": "interest",
+          "person": "Ben"
+        }
+      ]
+    },
+    {
+      "id": 116322,
+      "title": "The Legend of La Llorona",
+      "year": "2011",
+      "genres": [
+        "Animation",
+        "Family",
+        "Fantasy",
+        "Horror"
+      ],
+      "why": "Maya gets a ghost from Mexican legend, Ben gets an animated family adventure, and both genres fit into a short 75 minutes.",
+      "sources": [
+        {
+          "type": "interest",
+          "person": "Maya"
+        }
+      ]
+    },
+    {
+      "id": 664280,
+      "title": "David Attenborough: A Life on Our Planet",
+      "year": "2020",
+      "genres": [
+        "Documentary",
+        "Drama"
+      ],
+      "why": "Lena, here's your documentary: Attenborough's lifetime of exploring every continent, ending on a message of hope for future generations.",
+      "sources": [
+        {
+          "type": "interest",
+          "person": "Lena"
+        }
+      ]
+    },
+    {
+      "id": 1184918,
+      "title": "The Wild Robot",
+      "year": "2024",
+      "genres": [
+        "Family",
+        "Animation",
+        "Science Fiction",
+        "Adventure"
+      ],
+      "why": "Ben, it's the animated family adventure you like: a stranded robot bonds with island animals and raises an orphaned baby goose.",
+      "sources": [
+        {
+          "type": "interest",
+          "person": "Ben"
+        }
+      ]
+    },
+    {
+      "id": 14282,
+      "title": "Ninja Scroll",
+      "year": "1993",
+      "genres": [
+        "Fantasy",
+        "Animation",
+        "Action",
+        "Horror"
+      ],
+      "why": "Tagged as both animation and horror, it links Ben's animation with Maya's horror, though it isn't a family film.",
+      "sources": [
+        {
+          "type": "interest",
+          "person": "Maya"
+        }
+      ]
+    },
+    {
+      "id": 14002,
+      "title": "Baraka",
+      "year": "1992",
+      "genres": [
+        "Documentary"
+      ],
+      "why": "Lena, this documentary is an odyssey through landscape and time that tries to capture the essence of life.",
+      "sources": [
+        {
+          "type": "interest",
+          "person": "Lena"
+        }
+      ]
+    },
+    {
+      "id": 805,
+      "title": "Rosemary's Baby",
+      "year": "1968",
+      "genres": [
+        "Drama",
+        "Horror",
+        "Thriller"
+      ],
+      "why": "Maya, this one is horror for you: a couple plan to start a family in an infamous apartment building full of frightening legends.",
+      "sources": [
+        {
+          "type": "interest",
+          "person": "Maya"
+        }
+      ]
+    }
+  ],
+  "backups": [
+    {
+      "id": 24128,
+      "title": "Stop Making Sense",
+      "year": "1984",
+      "genres": [
+        "Documentary",
+        "Music"
+      ],
+      "why": "Lena, it's a documentary concert film that catches Talking Heads at their peak, with creative choreography and visuals.",
+      "sources": [
+        {
+          "type": "interest",
+          "person": "Lena"
+        }
+      ]
+    },
+    {
+      "id": 128,
+      "title": "Princess Mononoke",
+      "year": "1997",
+      "genres": [
+        "Adventure",
+        "Fantasy",
+        "Animation"
+      ],
+      "why": "Ben, it's an animated fantasy adventure about a cursed prince caught between the forest's defenders and the woman trying to destroy it.",
+      "sources": [
+        {
+          "type": "interest",
+          "person": "Ben"
+        }
+      ]
+    },
+    {
+      "id": 348,
+      "title": "Alien",
+      "year": "1979",
+      "genres": [
+        "Horror",
+        "Science Fiction"
+      ],
+      "why": "Maya, here's more horror: a spaceship crew answers a distant distress signal and ends up trapped with an alien parasite.",
+      "sources": [
+        {
+          "type": "interest",
+          "person": "Maya"
+        }
+      ]
+    }
+  ],
+  "calls": [
+    {
+      "ms": 24120,
+      "model": "claude-opus-5-5",
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 11389,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "iterations": [
+          {
+            "input_tokens": 11389,
+            "output_tokens": 2511,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message",
+            "model": null
+          }
+        ],
+        "output_tokens": 2511,
+        "output_tokens_details": {
+          "thinking_tokens": 1678
+        },
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "answer": "{\"plan\":\"14836 (Coraline: Maya's horror plus Ben's animated family), 129 (Spirited Away: Ben), 116322 (La Llorona: Maya plus Ben), 664280 (Attenborough: Lena), 1184918 (The Wild Robot: Ben), 14282 (Ninja Scroll: Maya plus Ben), 14002 (Baraka: Lena), 805 (Rosemary's Baby: Maya), backups 24128 (Stop Making Sense: Lena), 128 (Princess Mononoke: Ben), 348 (Alien: Maya)\",\"pick1\":{\"id\":14836,\"why\":\"Maya, it's horror; Ben, it's animated family fantasy. This creepy hidden-door story is one you two can share tonight.\"},\"pick2\":{\"id\":129,\"why\":\"Ben, this is the animated family fantasy you're into: a girl trapped in a spirit world must free her transformed parents.\"},\"pick3\":{\"id\":116322,\"why\":\"Maya gets a ghost from Mexican legend, Ben gets an animated family adventure, and both genres fit into a short 75 minutes.\"},\"pick4\":{\"id\":664280,\"why\":\"Lena, here's your documentary: Attenborough's lifetime of exploring every continent, ending on a message of hope for future generations.\"},\"pick5\":{\"id\":1184918,\"why\":\"Ben, it's the animated family adventure you like: a stranded robot bonds with island animals and raises an orphaned baby goose.\"},\"pick6\":{\"id\":14282,\"why\":\"Tagged as both animation and horror, it links Ben's animation with Maya's horror, though it isn't a family film.\"},\"pick7\":{\"id\":14002,\"why\":\"Lena, this documentary is an odyssey through landscape and time that tries to capture the essence of life.\"},\"pick8\":{\"id\":805,\"why\":\"Maya, this one is horror for you: a couple plan to start a family in an infamous apartment building full of frightening legends.\"},\"pick9\":{\"id\":24128,\"why\":\"Lena, it's a documentary concert film that catches Talking Heads at their peak, with creative choreography and visuals.\"},\"pick10\":{\"id\":128,\"why\":\"Ben, it's an animated fantasy adventure about a cursed prince caught between the forest's defenders and the woman trying to destroy it.\"},\"pick11\":{\"id\":348,\"why\":\"Maya, here's more horror: a spaceship crew answers a distant distress signal and ends up trapped with an alien parasite.\"}}"
+    }
+  ]
+}

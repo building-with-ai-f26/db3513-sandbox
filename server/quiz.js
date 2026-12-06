@@ -195,6 +195,27 @@ function chooseFilmsToCheck(films, people) {
   return chosen.slice(0, MAX_CANDIDATES_CHECKED);
 }
 
+// A film fits a viewer when it's in a genre they're into and from the era they chose.
+function fitsTaste(film, person) {
+  const intoNames = genreNames(person.genreIds);
+  const { fromYear, toYear } = eraYears(person.era);
+  const year = Number(film.year);
+  const inEra = (!fromYear || year >= fromYear) && (!toYear || (year > 0 && year <= toYear));
+  return inEra && film.genres.some((genre) => intoNames.includes(genre));
+}
+
+// Credit goes to everyone a film fits, not only whoever's search found it,
+// so labels and Claude both see when a film suits more than one viewer.
+function creditEveryoneItFits(film, sources, people) {
+  const credited = [...sources];
+  for (const person of people) {
+    if (!credited.some((source) => source.person === person.name) && fitsTaste(film, person)) {
+      credited.push({ type: 'interest', person: person.name });
+    }
+  }
+  return credited;
+}
+
 function hasWayToWatch(options) {
   return Object.values(options).some((names) => names.length > 0);
 }
@@ -295,7 +316,7 @@ async function buildQuizCandidates({ people, region, tmdb, services = [], subgen
       ...film,
       watchOptions,
       ...(picked.length > 0 ? { services: onServices.map((service) => service.name) } : {}),
-      sources: toCheck[index].sources,
+      sources: creditEveryoneItFits(film, toCheck[index].sources, people),
     });
   });
 

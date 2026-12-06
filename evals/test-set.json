@@ -1,5 +1,5 @@
 {
-  "about": "Eight quiz inputs for checking shortlist quality against the four rules: 1 real candidates only, 2 a grounded why, 3 mood and format, 4 honest failure. Each case is a request body for POST /api/quiz-shortlist, and each one that reaches Claude is a paid call. The two Letterboxd cases from Build 4 were retired when Letterboxd mode was removed.",
+  "about": "Nine quiz inputs for checking shortlist quality against the four rules: 1 real candidates only, 2 a grounded why, 3 mood and format, 4 honest failure. Each case is a request body for POST /api/quiz-shortlist, and each one that reaches Claude is a paid call. The two Letterboxd cases from Build 4 were retired when Letterboxd mode was removed.",
   "cases": [
     {
       "id": "normal-1-solo-quiz-light",
@@ -75,6 +75,26 @@
         "No Horror or War films, and every film is from the last 5 years.",
         "Nothing that would be unsuitable for children.",
         "The why lines differ from film to film and aren't copies of one sentence."
+      ]
+    },
+    {
+      "id": "normal-5-group-of-three",
+      "category": "normal",
+      "workflow": "quiz",
+      "probes": "Three viewers whose tastes barely overlap, where only one names a favorite.",
+      "input": {
+        "people": [
+          { "name": "Maya", "genres": [27], "avoid": [], "favorites": ["Hereditary"], "era": "any" },
+          { "name": "Ben", "genres": [16, 10751], "avoid": [], "favorites": [], "era": "any" },
+          { "name": "Lena", "genres": [99], "avoid": [], "favorites": [], "era": "any" }
+        ],
+        "mood": "either",
+        "region": "US"
+      },
+      "expect": [
+        "Every viewer has at least one pick that fits their own genres, including Ben and Lena, who named no favorites.",
+        "Maya's favorite doesn't fill the list with horror.",
+        "Labels match each film's genres: 'Everyone', two names, or one person's pick."
       ]
     },
     {

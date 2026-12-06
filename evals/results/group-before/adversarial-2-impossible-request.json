@@ -1,0 +1,272 @@
+{
+  "id": "adversarial-2-impossible-request",
+  "category": "adversarial",
+  "candidateCount": 35,
+  "relaxed": false,
+  "stats": {
+    "checked": 60,
+    "notAvailable": 10,
+    "unmatched": 0
+  },
+  "picks": [
+    {
+      "id": 359246,
+      "title": "Hell House LLC",
+      "year": "2015",
+      "genres": [
+        "Horror",
+        "Mystery"
+      ],
+      "why": "Recommended because Rio loved The Blair Witch Project, this found-footage mystery follows a documentary crew, a framing Tex should appreciate.",
+      "sources": [
+        {
+          "type": "recommended",
+          "person": "Rio",
+          "because": "The Blair Witch Project"
+        },
+        {
+          "type": "interest",
+          "person": "Rio"
+        },
+        {
+          "type": "interest",
+          "person": "Tex"
+        }
+      ]
+    },
+    {
+      "id": 297608,
+      "title": "The Taking of Deborah Logan",
+      "year": "2014",
+      "genres": [
+        "Horror",
+        "Mystery",
+        "Thriller"
+      ],
+      "why": "A medical documentary shoot that turns into found-footage horror gives Tex the doc framing and Rio another pick suggested by The Blair Witch Project.",
+      "sources": [
+        {
+          "type": "recommended",
+          "person": "Rio",
+          "because": "The Blair Witch Project"
+        },
+        {
+          "type": "interest",
+          "person": "Rio"
+        },
+        {
+          "type": "interest",
+          "person": "Tex"
+        }
+      ]
+    },
+    {
+      "id": 609972,
+      "title": "Paranormal Activity: Next of Kin",
+      "year": "2021",
+      "genres": [
+        "Horror",
+        "Mystery"
+      ],
+      "why": "Tex gets a documentary filmmaker in a 2021 release; Rio gets found footage recommended because of The Blair Witch Project.",
+      "sources": [
+        {
+          "type": "recommended",
+          "person": "Rio",
+          "because": "The Blair Witch Project"
+        }
+      ]
+    },
+    {
+      "id": 1035982,
+      "title": "Hell House LLC Origins: The Carmichael Manor",
+      "year": "2023",
+      "genres": [
+        "Horror",
+        "Mystery"
+      ],
+      "why": "Recommended for Rio after The Blair Witch Project, this 2023 Hell House found-footage entry, told through investigators' footage, fits Tex's last-five-years era.",
+      "sources": [
+        {
+          "type": "recommended",
+          "person": "Rio",
+          "because": "The Blair Witch Project"
+        }
+      ]
+    },
+    {
+      "id": 21506,
+      "title": "Noroi: The Curse",
+      "year": "2005",
+      "genres": [
+        "Horror",
+        "Mystery",
+        "Thriller"
+      ],
+      "why": "A documentary filmmaker tracing a demon legend makes this found-footage mystery a bridge between Tex's documentary interest and Rio's Blair Witch love.",
+      "sources": [
+        {
+          "type": "interest",
+          "person": "Rio"
+        },
+        {
+          "type": "interest",
+          "person": "Tex"
+        }
+      ]
+    },
+    {
+      "id": 508642,
+      "title": "Gonjiam: Haunted Asylum",
+      "year": "2018",
+      "genres": [
+        "Horror",
+        "Mystery"
+      ],
+      "why": "Like The Blair Witch Project, which Rio loved, this found-footage film follows a crew filming their own trip deeper into a nightmarish abandoned asylum.",
+      "sources": [
+        {
+          "type": "interest",
+          "person": "Rio"
+        },
+        {
+          "type": "interest",
+          "person": "Tex"
+        }
+      ]
+    },
+    {
+      "id": 50698,
+      "title": "Grave Encounters",
+      "year": "2011",
+      "genres": [
+        "Thriller",
+        "Horror"
+      ],
+      "why": "Suggested because Rio loved The Blair Witch Project, this found footage of a paranormal reality-TV crew's final episode gives Tex a nonfiction-show frame.",
+      "sources": [
+        {
+          "type": "recommended",
+          "person": "Rio",
+          "because": "The Blair Witch Project"
+        }
+      ]
+    },
+    {
+      "id": 1373445,
+      "title": "V/H/S/Halloween",
+      "year": "2025",
+      "genres": [
+        "Horror",
+        "Thriller"
+      ],
+      "why": "Tex gets a 2025 release from the last five years, and Rio gets found-footage videotapes recommended because of The Blair Witch Project.",
+      "sources": [
+        {
+          "type": "recommended",
+          "person": "Rio",
+          "because": "The Blair Witch Project"
+        }
+      ]
+    }
+  ],
+  "backups": [
+    {
+      "id": 250574,
+      "title": "Creep",
+      "year": "2014",
+      "genres": [
+        "Horror",
+        "Thriller"
+      ],
+      "why": "Aaron filming his strange client himself makes this found-footage two-hander a tight 78-minute backup in the spirit of Rio's Blair Witch favorite.",
+      "sources": [
+        {
+          "type": "interest",
+          "person": "Rio"
+        },
+        {
+          "type": "interest",
+          "person": "Tex"
+        }
+      ]
+    },
+    {
+      "id": 10664,
+      "title": "[REC]²",
+      "year": "2009",
+      "genres": [
+        "Thriller",
+        "Horror"
+      ],
+      "why": "A SWAT team wearing video cameras keeps this found-footage sequel tight at 84 minutes, echoing the first-person dread Rio loved in Blair Witch.",
+      "sources": [
+        {
+          "type": "interest",
+          "person": "Rio"
+        },
+        {
+          "type": "interest",
+          "person": "Tex"
+        }
+      ]
+    },
+    {
+      "id": 723072,
+      "title": "Host",
+      "year": "2020",
+      "genres": [
+        "Horror"
+      ],
+      "why": "A Zoom séance recorded on the friends' own screens makes this 57-minute found-footage backup a more recent pick for Tex.",
+      "sources": [
+        {
+          "type": "interest",
+          "person": "Rio"
+        },
+        {
+          "type": "interest",
+          "person": "Tex"
+        }
+      ]
+    }
+  ],
+  "calls": [
+    {
+      "ms": 42794,
+      "model": "claude-opus-5-5",
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 8264,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "iterations": [
+          {
+            "input_tokens": 8264,
+            "output_tokens": 4805,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message",
+            "model": null
+          }
+        ],
+        "output_tokens": 4805,
+        "output_tokens_details": {
+          "thinking_tokens": 3827
+        },
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "answer": "{\"plan\":\"359246 (documentary crew and a Blair Witch rec, suits both), 297608 (medical documentary shoot, suits both), 609972 (2021 documentary filmmaker, suits both), 1035982 (2023 and a Blair Witch rec), 21506 (documentary filmmaker, suits both), 508642 (crew films its own doom, Rio), 50698 (reality-TV crew and a Blair Witch rec), 1373445 (2025 videotapes, suits both). Backups: 250574 (self-filmed, Rio), 10664 (camera-worn SWAT, Rio), 723072 (2020 Zoom séance, Tex).\",\"pick1\":{\"id\":359246,\"why\":\"Recommended because Rio loved The Blair Witch Project, this found-footage mystery follows a documentary crew, a framing Tex should appreciate.\"},\"pick2\":{\"id\":297608,\"why\":\"A medical documentary shoot that turns into found-footage horror gives Tex the doc framing and Rio another pick suggested by The Blair Witch Project.\"},\"pick3\":{\"id\":609972,\"why\":\"Tex gets a documentary filmmaker in a 2021 release; Rio gets found footage recommended because of The Blair Witch Project.\"},\"pick4\":{\"id\":1035982,\"why\":\"Recommended for Rio after The Blair Witch Project, this 2023 Hell House found-footage entry, told through investigators' footage, fits Tex's last-five-years era.\"},\"pick5\":{\"id\":21506,\"why\":\"A documentary filmmaker tracing a demon legend makes this found-footage mystery a bridge between Tex's documentary interest and Rio's Blair Witch love.\"},\"pick6\":{\"id\":508642,\"why\":\"Like The Blair Witch Project, which Rio loved, this found-footage film follows a crew filming their own trip deeper into a nightmarish abandoned asylum.\"},\"pick7\":{\"id\":50698,\"why\":\"Suggested because Rio loved The Blair Witch Project, this found footage of a paranormal reality-TV crew's final episode gives Tex a nonfiction-show frame.\"},\"pick8\":{\"id\":1373445,\"why\":\"Tex gets a 2025 release from the last five years, and Rio gets found-footage videotapes recommended because of The Blair Witch Project.\"},\"pick9\":{\"id\":250574,\"why\":\"Aaron filming his strange client himself makes this found-footage two-hander a tight 78-minute backup in the spirit of Rio's Blair Witch favorite.\"},\"pick10\":{\"id\":10664,\"why\":\"A SWAT team wearing video cameras keeps this found-footage sequel tight at 84 minutes, echoing the first-person dread Rio loved in Blair Witch.\"},\"pick11\":{\"id\":723072,\"why\":\"A Zoom séance recorded on the friends' own screens makes this 57-minute found-footage backup a more recent pick for Tex.\"}}"
+    }
+  ]
+}
