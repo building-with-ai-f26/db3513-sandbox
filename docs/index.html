@@ -434,9 +434,9 @@
       <div class="log-entry">
         <h3>Build 5 · Ship.installer: Launch Ops, Rollback Check & 2-Min Video (Due Dec 7)</h3>
         <ul>
-          <li><strong>Launch Ops & Safety:</strong> [Verified no exposed keys, set spend cap, tested 2-minute rollback]</li>
-          <li><strong>2-Minute Video & Final Polish:</strong> [Link/embed above]</li>
-          <li><strong>Cost & time this week:</strong> $[0.00] · [0] hours</li>
+          <li><strong>Launch Ops & Safety:</strong> Scanned the repo and its full git history for Anthropic, TMDB and Neon secrets and found none; keys live only in Render's Environment tab, and <code>/api/health</code> confirms all are set. Spend is capped by a monthly limit in the Anthropic console plus the app's own cap of 50 shortlists a day. Tested a rollback in Render (Events → Rollback to an earlier deploy, then forward again) and it worked; the database stays put because schema changes only add tables.</li>
+          <li><strong>2-Minute Video & Final Polish:</strong> Demo video embedded in the <a href="#live-demo">Product Showcase</a>. Final polish: an optional streaming-services filter, groups of up to six, quiz-only flow with Letterboxd import removed, Save for later, and group shortlists that balance "Both of you" picks with each person's own, with honest labels when a film misses someone's genre or era.</li>
+          <li><strong>Cost & time this week:</strong> ≈ $1.50 in Claude API calls · 3 hours</li>
         </ul>
       </div>
     </section>
